@@ -1,12 +1,23 @@
 ﻿<!doctype html>
-<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Learning AI · Derslerim</title>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Learning AI · Türkçe yapay zekâ atölyesi</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#173e35;font:17px/1.6 system-ui,sans-serif}header,main{max-width:1080px;margin:auto;padding:22px 5%}header{border-bottom:1px solid #c6cec4;display:flex;align-items:center;gap:12px;font-weight:750}header span{background:#184f40;color:white;padding:4px 10px;border-radius:8px}h1{font:clamp(42px,7vw,76px)/1.03 Georgia,serif;letter-spacing:-.05em;margin:35px 0 12px}h2{font:32px Georgia,serif}progress{accent-color:#197757;width:min(360px,100%);display:block}section{margin:24px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:15px}article,dialog{background:#fffef8;border:1px solid #c7cec1;border-radius:16px;padding:23px}article{display:flex;flex-direction:column;align-items:flex-start}article p{flex:1}small{color:#456454}h3{margin:10px 0 0;font-size:22px}button,select{font:inherit;border-radius:8px;padding:8px 14px;cursor:pointer}button{background:#174e40;color:white;border:0}select{background:white;color:inherit;border:1px solid #acb9af}.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}dialog{width:min(560px,94vw);color:inherit}dialog::backdrop{background:#102d25aa}dialog button{margin:8px 8px 0 0}footer{margin:32px 0;color:#506459}
 .study-panel{background:#173e35;color:#fffef8;border-radius:20px;padding:22px 26px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}.study-panel button{background:#ddf391;color:#16382e}.study-panel progress{width:210px;margin-top:8px}.workbook{display:grid;gap:6px;margin:18px 0}.workbook textarea{font:inherit;resize:vertical;min-height:100px;padding:12px;border:1px solid #829b90;border-radius:8px}button:hover{filter:brightness(1.12)}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ab6514;outline-offset:3px}article{border-top:4px solid #87a79a}summary{cursor:pointer}
+nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:14px}a{color:#18553e;text-underline-offset:4px}nav a{font-size:.9rem}header{flex-wrap:wrap}.lab{background:#eef1df;border-radius:18px;padding:clamp(16px,4vw,38px)}.lab label{display:block;font-weight:650;margin:12px 0 5px}.lab input{font:inherit;padding:8px;border:1px solid #759780;border-radius:6px;max-width:100%}.lab output{display:block;margin-top:14px;font-weight:600}.sources li{margin:12px 0}#lesson{max-height:85dvh;overflow:auto}
 </style>
-<header><span>AI</span> Learning AI</header><main><h1>Yapay zekâya<br>ilk adım.</h1><p>Bir ders seç, örneği incele ve alıştırmayı kendi cümlelerinle çöz.</p>
+<header><span>AI</span> Learning AI<nav><a href="#dersler">Dersler</a><a href="#atolye">Atölye</a><a href="#kaynaklar">Kaynaklar</a></nav></header><main><h1>Bir fikirden<br>ilk modeline.</h1><p>Yapay zekânın nasıl doğduğunu keşfet, bir modele ne soracağını öğren ve kendi verilerinle ilk tahmin modelini eğit.</p>
 <section class="study-panel" aria-label="Çalışma ilerlemem"><div><strong id="count"></strong><progress id="meter" value="0" max="6" aria-label="Tamamlanan dersler"></progress></div><button id="resume"></button></section>
-<div class="bar"><h2>Derslerim</h2><select id="filter" aria-label="Ders durumuna göre filtrele"><option>Tüm dersler</option><option>Başlanmadı</option><option>Çalışıyorum</option><option>Tamamlandı</option></select></div><div class="grid" id="cards"></div><footer>İlerlemen bu tarayıcıda saklanır. Dersler herkese ücretsizdir.</footer></main>
+<div class="bar"><h2 id="dersler">Derslerim</h2><select id="filter" aria-label="Ders durumuna göre filtrele"><option>Tüm dersler</option><option>Başlanmadı</option><option>Çalışıyorum</option><option>Tamamlandı</option></select></div><div class="grid" id="cards"></div><section id="atolye" class="lab"><h2>Model atölyesi</h2><p>Bir bisikletli kurye 1, 2 ve 3 km yol aldı. Her yolculuğun süresini gir. Model, üç gözleme en iyi uyan doğruyu bulup yeni yolculuğun süresini tahmin edecek.</p>
+<form id="training"><div class="grid">
+<label>1 km (dakika)<br><input name="first" type="number" min="1" max="240" required value="7"></label>
+<label>2 km (dakika)<br><input name="second" type="number" min="1" max="240" required value="10"></label>
+<label>3 km (dakika)<br><input name="third" type="number" min="1" max="240" required value="13"></label></div>
+<label for="distance">Tahmin edilecek mesafe (km)</label><input id="distance" type="number" min="1" max="20" step="0.1" required value="4"> <button>Modeli eğit ve tahmin et</button>
+<output id="prediction" aria-live="polite"></output></form><p><strong>Dene</strong> · İkinci yolculuğu 19 dakikaya çıkar. Eğitim hatası nasıl değişti? Üç yolculukla eğittiğin modeli değerlendirmek için ayrı bir yolculuğun gerçek süresini ölç.</p></section>
+<section id="kaynaklar" class="sources"><h2>Türkçe kaynak kütüphanesi</h2><ul>
+<li>Makine zekâsını ölçme fikrinin nereden geldiğini keşfet. <a href="https://bilimgenc.tubitak.gov.tr/makale/turingden-bugune-yapay-zeka-testleri">TÜBİTAK Bilim Genç · Turing’den Bugüne Yapay Zekâ Testleri</a></li>
+<li>Talimatlarını örneklerle geliştirmek için bir uygulama kılavuzu. <a href="https://learn.microsoft.com/tr-tr/microsoft-copilot-studio/create-custom-prompt">Microsoft Learn · İstem oluşturma</a></li>
+<li>Atölyede kullandığın eğim ve sabit terimi grafiklerle incele. <a href="https://developers.google.com/machine-learning/crash-course/linear-regression?hl=tr">Google · Doğrusal regresyon</a></li></ul></section><footer>İlerlemen bu tarayıcıda saklanır. Dersler herkese ücretsizdir.</footer></main>
 <dialog id="lesson" aria-labelledby="title"><small id="topic"></small><h2 id="title"></h2><p id="body"></p><h3>Alıştırma</h3><p id="exercise"></p><label class="workbook">Çözüm defterim<textarea id="notes" placeholder="Yanıtını veya yeniden bakmak istediğin noktayı yaz…"></textarea></label><details><summary>Örnek yanıtı gör</summary><p id="answer"></p></details><button id="toggle"></button><button id="closeLesson">Kapat</button></dialog>
 <script>
 const lessons=[
@@ -17,6 +28,12 @@ const lessons=[
 ['Değerlendirme','Tahmin hatası','Mutlak hata, tahmin ile gerçek değer arasındaki farkın büyüklüğüdür. Hataların ortalaması modelin tipik sapmasını hedefin biriminde özetler.','Gerçek süreler 10 ve 20 dakika, tahminler 12 ve 16 dakika. Ortalama mutlak hata kaçtır?','Hatalar 2 ve 4 dakikadır. Ortalamaları 3 dakikadır.'],
 ['Uygulama','İlk model raporum','Bir deneyi paylaşırken soruyu, veriyi, karşılaştırma yöntemini ve sonucu birlikte yaz. Basit bir başlangıç tahmini daha karmaşık bir modelin katkısını ölçmene yardım eder.','Bir yolculuk süresi modeli ortalama 4 dakika, sabit tahmin ise 6 dakika hata yaptı. Tek cümlelik sonuç yaz.','Aynı test yolculuklarında model, sabit tahmine göre ortalama mutlak hatayı 2 dakika azalttı.']
 ];
+lessons.push(
+  ['Tarihçe','Bir makineyi nasıl sınarız?','1950’de Alan Turing, yazışma yoluyla bir makinenin yanıtlarının insan yanıtlarından ayırt edilip edilemeyeceğini sordu. Bu deney, makine zekâsını gözlenebilir bir görev üzerinden tartışmaya açtı. Bugün bir sistemi değerlendirirken önce hangi beceriyi ölçeceğimizi seçeriz.','Bir sohbet sistemi için akıcı yazma ve doğru bilgi verme becerilerini nasıl ayrı ayrı ölçersin?','Okuyuculara yanıtın anlaşılırlığını puanlatırım. Ardından yanıttaki iddiaları bir başvuru metniyle tek tek karşılaştırırım.'],
+  ['Kullanım','İlk istemini tasarla','Bir dil modeline görev verirken elindeki malzemeyi, beklediğin çıktıyı ve başarı ölçütünü belirt. Örneğin bir toplantı notundan görev listesi çıkarırken her görevin yanına notta geçen sorumluyu yazmasını iste.','“Pazartesi Ece taslağı paylaşacak. Test günü henüz belli değil.” Bu not için bir istem yaz.','Verilen nottan görev, sorumlu ve tarih sütunları olan bir tablo çıkar. Metinde bulunmayan alanlara “belirtilmedi” yaz. Her satır için dayandığın ifadeyi alıntıla.'],
+  ['Kullanım','Yanıtı kanıtla denetle','Bir model, bir metni özetlerken eksik bir bilgiyi makul görünen bir ayrıntıyla doldurabilir. Özetteki kişi, sayı ve tarihleri kaynak metindeki ifadelerle eşleştir.','Önceki dersteki toplantı notunu özetleyen bir araç “Test salı günü” dedi. Bunu rapora nasıl geçirirsin?','Notta test gününün henüz belli olmadığı yazıyor. Rapora “Test tarihi belirtilmedi” yazar ve kesin tarih için ekipten doğrulama isterim.']
+);
+const pathOrder=[6,0,7,8,1,2,3,4,5];
 const el=id=>document.getElementById(id);
 let state={};try{state=JSON.parse(localStorage.getItem('learning-ai-v1'))||{}}catch{}
 let active=0;
@@ -24,7 +41,7 @@ function save(){try{localStorage.setItem('learning-ai-v1',JSON.stringify(state))
 function nextLesson(){
   if(state[state.last]===1) return state.last;
   const ongoing=lessons.findIndex((_,i)=>state[i]===1);
-  return ongoing>=0 ? ongoing : lessons.findIndex((_,i)=>!state[i]);
+  return ongoing>=0 ? ongoing : (pathOrder.find(i=>!state[i]) ?? -1);
 }
 el('resume').onclick=()=>openLesson(nextLesson());
 el('notes').oninput=()=>{
@@ -35,10 +52,25 @@ el('notes').oninput=()=>{
 function render(){
   const next=nextLesson();
   el('resume').hidden=next<0;
-  if(next>=0) el('resume').textContent=(state[next]===1?'Devam et · ':'Başla · ')+lessons[next][1];const done=lessons.filter((_,i)=>state[i]===2).length;el('count').textContent=done+' / 6 ders tamamlandı';el('meter').value=done;el('cards').replaceChildren();
-lessons.forEach(([topic,title,body],i)=>{const status=['Başlanmadı','Çalışıyorum','Tamamlandı'][state[i]||0];if(el('filter').selectedIndex&&el('filter').value!==status)return;
+  if(next>=0) el('resume').textContent=(state[next]===1?'Devam et · ':'Başla · ')+lessons[next][1];const done=lessons.filter((_,i)=>state[i]===2).length;el('count').textContent=done+' / '+lessons.length+' ders tamamlandı';el('meter').max=lessons.length;el('meter').value=done;el('cards').replaceChildren();
+pathOrder.forEach(i=>{const [topic,title,body]=lessons[i];const status=['Başlanmadı','Çalışıyorum','Tamamlandı'][state[i]||0];if(el('filter').selectedIndex&&el('filter').value!==status)return;
 const card=document.createElement('article');card.innerHTML='<small>'+topic+' · '+status+'</small><h3>'+title+'</h3><p>'+body.split('. ')[0]+'.</p><button>Dersi aç</button>';card.querySelector('button').onclick=()=>openLesson(i);el('cards').append(card)});if(!el('cards').children.length)el('cards').textContent='Bu durumda henüz ders yok.'}
 function openLesson(i){active=i;state.last=i;el('notes').value=state.notes?.[i] || '';save();if(!state[i]){state[i]=1;save()}['topic','title','body','exercise','answer'].forEach((key,j)=>el(key).textContent=lessons[i][j]);document.querySelector('details').open=false;el('toggle').textContent=state[i]===2?'Çalışıyorum olarak işaretle':'Dersi tamamla';el('lesson').showModal();render()}
 el('toggle').onclick=()=>{state[active]=state[active]===2?1:2;save();el('lesson').close();render()};el('closeLesson').onclick=()=>el('lesson').close();el('filter').onchange=render;render();
+const training = el('training');
+training.oninput = () => { el('prediction').value = ''; };
+training.onsubmit = event => {
+  event.preventDefault();
+  const times = ['first','second','third'].map(name => training.elements[name].valueAsNumber);
+  const mean = times.reduce((sum,time) => sum + time, 0) / times.length;
+  // 1, 2 ve 3 km için en küçük kareler doğrusunun eğimi.
+  const slope = (times[2] - times[0]) / 2;
+  const predict = km => mean + slope * (km - 2);
+  const error = times.reduce((sum,time,i) => sum + Math.abs(time - predict(i+1)), 0) / times.length;
+  const format = value => value.toLocaleString('tr-TR',{maximumFractionDigits:2});
+  const estimate = predict(el('distance').valueAsNumber);
+  el('prediction').value = 'Tahmin: '+format(estimate)+' dakika. Kilometre başına değişim: '+format(slope)+' dakika. Ortalama mutlak eğitim hatası: '+format(error)+' dakika.' + (estimate<=0?' Bu mesafede doğrusal tahmin fiziksel olarak anlamlı değil.':'');
+};
 </script></html>
+
 
