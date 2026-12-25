@@ -262,4 +262,82 @@ button:disabled {
     font-size: 12px;
   }
 }
-[hidden] { display: none !important; }
+[hidden] {
+  display: none !important;
+}
+#mcp {
+  padding: clamp(18px, 3vw, 36px);
+  background: #fff;
+  border: 1px solid #d3dfd9;
+  border-radius: 24px;
+}
+.agent-grid {
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+  gap: 4%;
+  margin: 24px 0;
+}
+#mcp label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+#mcp select,
+#mcp input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  accent-color: #6848b7;
+}
+#steps {
+  padding-left: 24px;
+  color: #526860;
+}
+#steps .active {
+  font-weight: 700;
+  color: #6946b8;
+}
+#restart {
+  background: #edf3eb;
+  color: #173e35;
+}
+#mcp button {
+  margin: 4px 0;
+}
+.console {
+  background: #103e35;
+  color: #fff;
+  padding: 22px;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+.console small {
+  color: #d4f79c;
+}
+#mcp pre {
+  overflow: auto;
+  padding: 14px;
+  border-radius: 10px;
+  background: #edf3eb;
+  font-size: 14px;
+}
+.console pre {
+  background: #092e27 !important;
+  color: #dbf9b8;
+  white-space: pre-wrap;
+  max-height: 320px;
+}
+#mcp details {
+  padding-top: 14px;
+  border-top: 1px solid #d3dfd9;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .agent-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .console {
+    padding: 14px;
+  }
+}

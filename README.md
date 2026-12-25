@@ -9,7 +9,28 @@ Learning AI, yapay zekânın nasıl ortaya çıktığını anlamak, onu günlük
 - **Kökenini keşfet.** Turing’in sorusundan başlayıp bir makinenin becerilerini nasıl ölçebileceğini tartış.
 - **Bir modele görev ver.** Toplantı notundan görev listesi çıkaracak bir istem yaz, modelin yanıtını kaynak metinle karşılaştır.
 - **İlk modelini eğit.** Kurye yolculuklarının sürelerini değiştirerek tarayıcıda doğrusal regresyon uygula. Yeni bir mesafe için tahmin üret ve eğitim hatasını incele.
-- **Çalışmanı takip et.** Dokuz derste kendi çözümünü yaz, örnek yanıtı aç ve tamamladığın dersleri işaretle. İlerleme ve defter aynı tarayıcıda, cihazında saklanır. Tarayıcı verilerini silersen bu kayıtlar da silinir.
+- **Çalışmanı takip et.** On iki derste kendi çözümünü yaz, örnek yanıtı aç ve tamamladığın dersleri işaretle. İlerleme ve defter aynı tarayıcıda, cihazında saklanır. Tarayıcı verilerini silersen bu kayıtlar da silinir.
+
+## MCP ile model seçen ajan
+
+[Adımları tarayıcıda izle](https://navycoder70.github.io/learning-ai/#mcp)
+
+Tarayıcı demosu, hazır verilerle araç çağrılarını simüle eder. Yerel örnek ise resmî MCP JavaScript SDK’sı ile ayrı istemci ve sunucu süreçlerini standart giriş ve çıkış üzerinden bağlar. İkisi de aynı [hesaplama ve karar kodunu](engine.js) kullanır. Karar kuralı en düşük ortalama mutlak test hatasını seçer. Dil modeli veya API anahtarı gerekmez.
+
+Node.js 20 veya üzeriyle depo kökünden çalıştır.
+
+~~~sh
+cd mcp
+npm ci
+npm start
+npm start -- 0 4
+~~~
+
+[İstemci](mcp/agent.js) önce araçları listeler. [Sunucu](mcp/server.js) girdileri Zod ile doğrular. İlk araç olan `compare_models` üç hata değeri döndürür. Ajan kazanan modelin kimliğini `predict` aracına gönderir. İlk komut bulut sunucusu örneğinde saniyede 10 bin istek için 113,14 ms tahmin üretir. Son komut 4 km kurye yolculuğunu dener.
+
+Veri seti numaraları 0’dan 7’ye kadar sırasıyla kurye, kahve, bulut sunucusu, bisiklet, video, kargo, sensör ve bilet satışıdır. İkinci parametre 1 ile 12 arasındaki giriş değeridir.
+
+Kendi MCP istemcine bağlamak için komut olarak `node`, tek argüman olarak `mcp/server.js` dosyasının mutlak yolunu kullan. [Resmî sunucu kılavuzu](https://modelcontextprotocol.io/docs/develop/build-server) · [İstemci kılavuzu](https://modelcontextprotocol.io/docs/develop/build-client)
 
 ## Model atölyesi
 
@@ -37,4 +58,5 @@ Depoyu indir ve `index.html` dosyasını güncel bir tarayıcıda aç. Dersler v
 - [TÜBİTAK Bilim Genç — Turing’den Bugüne Yapay Zekâ Testleri](https://bilimgenc.tubitak.gov.tr/makale/turingden-bugune-yapay-zeka-testleri)
 - [Microsoft Learn — İstem oluşturma](https://learn.microsoft.com/tr-tr/microsoft-copilot-studio/create-custom-prompt)
 - [Google for Developers — Doğrusal regresyon](https://developers.google.com/machine-learning/crash-course/linear-regression?hl=tr)
+
 

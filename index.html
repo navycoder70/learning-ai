@@ -195,7 +195,7 @@
     <span>AI</span> Learning AI
     <nav>
       <a href="#dersler">Dersler</a><a href="#atolye">Atölye</a
-      ><a href="#kaynaklar">Kaynaklar</a>
+      ><a href="#mcp">MCP ajanı</a><a href="#kaynaklar">Kaynaklar</a>
     </nav>
   </header>
   <main>
@@ -303,6 +303,94 @@
       </details>
     </section>
 
+    <section id="mcp">
+      <h2>MCP ajanı nasıl çalışır?</h2>
+      <p>
+        Bir ajana “Bu veri için en düşük hatalı modeli seç ve tahmin yap”
+        görevini ver. Model Context Protocol (MCP), ajanın araçları keşfetmesini
+        ve çağırmasını sağlayan iletişim standardıdır.
+      </p>
+      <div class="agent-grid">
+        <div>
+          <label>Örnek veri seti<select id="agentDataset"></select></label>
+          <label
+            ><span id="agentInput"></span> · <output id="agentValue"></output>
+            <input id="agentX" type="range" min="1" max="12" value="10"
+          /></label>
+          <ol id="steps">
+            <li>Araçları keşfet</li>
+            <li>Üç modeli karşılaştır</li>
+            <li>En iyi sonucu veren modelle tahmin yap</li>
+            <li>Sonucu açıkla</li>
+          </ol>
+          <button id="advance">Ajanı başlat</button>
+          <button id="restart">Sıfırla</button>
+        </div>
+        <div class="console" aria-live="polite">
+          <small>Tarayıcı simülasyonu · Hazır veriler</small>
+          <h3 id="action"></h3>
+          <p id="explain"></p>
+          <pre id="payload"></pre>
+        </div>
+      </div>
+      <details>
+        <summary>Kendi bilgisayarında MCP ajanı kur</summary>
+        <p>
+          Bu demo hesaplamaları tarayıcıda yapar. Gerçek MCP mesajlarını görmek
+          için Node.js 20 veya üzeriyle aşağıdaki komutları bir terminalde
+          çalıştır.
+        </p>
+        <pre>
+git clone https://github.com/navycoder70/learning-ai.git
+cd learning-ai/mcp
+npm ci
+npm start</pre>
+        <p>
+          Başka bir deney için <code>npm start -- 0 4</code> yaz. İlk sayı kurye
+          veri setini, ikinci sayı 4 km mesafeyi seçer.
+        </p>
+        <ol>
+          <li>
+            <strong>Aracı tanımla.</strong> Sunucuda
+            <code>predict</code> aracının veri seti, model ve giriş değerini
+            doğrula.
+            <a
+              href="https://github.com/navycoder70/learning-ai/blob/main/mcp/server.js"
+              >Sunucuyu incele</a
+            >
+          </li>
+          <li>
+            <strong>İstemciyi bağla.</strong> Yerel sunucuyu ayrı bir süreçte
+            başlat. İstemci, standart giriş ve çıkış üzerinden konuşur.
+            <a
+              href="https://github.com/navycoder70/learning-ai/blob/main/mcp/agent.js"
+              >İstemciyi incele</a
+            >
+          </li>
+          <li>
+            <strong>Karar kuralını yaz.</strong> Burada ajan en düşük test
+            hatasını seçer. Dil modeli kullanan bir ajanda modele araç
+            şemalarını ve görevi verirsin. Modelin istediği çağrıyı doğrular,
+            aracı çalıştırır ve sonucu modele geri gönderirsin. Yanıt
+            ürettiğinde veya adım sınırına ulaştığında döngüyü bitirirsin.
+            <a
+              href="https://github.com/navycoder70/learning-ai/blob/main/engine.js"
+              >Karar kodunu incele</a
+            >
+          </li>
+        </ol>
+        <p>
+          Resmî MCP kılavuzları ·
+          <a href="https://modelcontextprotocol.io/docs/develop/build-server"
+            >Sunucu</a
+          >
+          ·
+          <a href="https://modelcontextprotocol.io/docs/develop/build-client"
+            >İstemci</a
+          >
+        </p>
+      </details>
+    </section>
     <section class="study-panel" aria-label="Çalışma ilerlemem">
       <div>
         <strong id="count"></strong
@@ -481,7 +569,44 @@
         "Bir araç toplantıyı kesinleşmiş gösterdi. E-postada “perşembe uygun mu?” yazıyorsa tarihi öneri olarak kaydet.",
       ],
     ];
-    const pathOrder = [6, 0, 7, 8, 1, 2, 3, 4, 5];
+    lessons.push(
+      [
+        "MCP",
+        "Ajan, istemci ve sunucu",
+        "Ajan hangi adımı atacağına karar verir. İstemci MCP mesajlarını iletir. Sunucu belirli bir işi yapan araçları sunar. Örneğin bir rapor ajanı hesaplama işini sunucudaki bir araca bırakabilir.",
+        "En düşük hatalı modeli seçen ve bu modelle tahmin alan bir sistemde seçim kimin görevi?",
+        "Sunucu hataları hesaplar. Ajan sonuçları karşılaştırır. İstemci seçilen modelin kimliğini sunucuya taşır.",
+      ],
+      [
+        "MCP",
+        "Araç şeması tasarla",
+        "Bir aracın adı, açıklaması ve kabul ettiği girdiler ajanın onu doğru çağırmasına yardım eder. Sunucu değerleri çalıştırmadan önce şemaya göre denetler.",
+        "Ajan predict aracına x için 30 gönderiyor. Atölye 1–12 arasını destekliyorsa ne yapmalı?",
+        "Sunucu çağrıyı reddeder. Ajan desteklenen aralığı bildirir ve yeni bir değer ister.",
+      ],
+      [
+        "MCP",
+        "Sonuca göre hareket et",
+        "İlk çağrının çıktısı ikinci çağrının girdisini belirleyebilir. Önce compare_models ile hataları al. En düşük hataya ait model kimliğini predict çağrısına ekle.",
+        "Sabit model 5, doğrusal 2, ikinci derece 3 birim hata yaptı. Hangi model kimliğini gönderirsin?",
+        "Doğrusal modelin hatası en düşük. Bu örnekte kimliği 1 olduğu için model alanına 1 gönderirim.",
+      ],
+    );
+    examples.push(
+      [
+        "Bir takvim ajanı uygun saati seçer, istemci boş saatleri sorar, sunucu takvimden okur.",
+        "Bir kütüphane ajanı kitap adına göre arama yapar, sonra bulduğu kayıt numarasıyla stok sorar.",
+      ],
+      [
+        "Kitap arama aracında başlık bir metin, sonuç sayısı pozitif bir tam sayı olabilir.",
+        "Birim çevirme aracında kaynak birim yalnızca metre veya kilometre olabilir.",
+      ],
+      [
+        "Arama sonucu boşsa ayrıntı çağrısını atla ve kullanıcıdan başka bir başlık iste.",
+        "İki model eşit hata verirse listedeki ilk modeli seçerek aynı deneyin tekrarlanmasını sağla.",
+      ],
+    );
+    const pathOrder = [6, 0, 7, 8, 1, 2, 3, 4, 5, 9, 10, 11];
     const el = (id) => document.getElementById(id);
     let state = {};
     try {
@@ -576,6 +701,7 @@
     el("filter").onchange = render;
     render();
   </script>
+  <script src="engine.js"></script>
   <script src="studio.js"></script>
+  <script src="demo.js"></script>
 </html>
-
