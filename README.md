@@ -1,15 +1,31 @@
-﻿# Learning AI
+# Learning AI
 
 Learning AI, yapay zekânın nasıl ortaya çıktığını anlamak, onu günlük işlerde bilinçli kullanmak ve kendi modellerimizi oluşturabilmek için hazırlanmış ücretsiz bir Türkçe çalışma alanıdır.
 
 [Öğrenmeye başla](https://navycoder70.github.io/learning-ai/)
+
+## Platformu dene
+
+- [Öğrenme panelinde](https://navycoder70.github.io/learning-ai/#panel) hedefini seç, on rotadan birine başla. [30 günlük program](https://navycoder70.github.io/learning-ai/#gunluk) her gün ders, uygulama ve kısa test sunar.
+- [Akademide](https://navycoder70.github.io/learning-ai/#dersler) 40 kısa ders, [sözlükte](https://navycoder70.github.io/learning-ai/#sozluk) 200 Türkçe açıklama bulunur. Ctrl+K ile ders ve terim ara.
+- [Algoritma deneylerinde](https://navycoder70.github.io/learning-ai/#lab) eğim, komşuluk, kümeleme, sinir ağları ve metin işlemeyi incele. Gömme, dikkat ve belge arama deneyleri öğretim için basitleştirilmiştir.
+- [Prompt atölyesinde](https://navycoder70.github.io/learning-ai/#prompt) 17 kategorideki 102 örneği düzenle. Alan denetimi kurallara dayanır.
+- [Python atölyesinde](https://navycoder70.github.io/learning-ai/#python) kodu tarayıcıda çalıştır. [20 mini projede](https://navycoder70.github.io/learning-ai/#projeler) örnek veriden başlayıp kendi girdini dene.
+
+## Mimari ve veri
+
+Arayüz HTML, CSS ve JavaScript ile çalışır. Hash bağlantıları GitHub Pages alt dizininde doğrudan açılır. Yerel Inter yazı tipi ve Lucide simgelerinin lisansları assets klasöründedir. Python çalıştırıldığında bir Web Worker, jsDelivr üzerinden Pyodide ve gereken paketleri yükler. Çalıştırma birimi durdurulabilir. Çıktı denetimi beklenen metni karşılaştırır.
+
+İlerleme, biten görevler ve kişisel istemler localStorage içinde, istem taslağı IndexedDB içinde tutulur. Panelden alınan sürüm 2 JSON dosyası ders notlarını da içerir. Taslak ve açık laboratuvarın geçici verileri tarayıcıda kalır. Bir yedek yüklemek mevcut ilerlemeyi değiştirir.
+
+[Geliştirme planı](ROADMAP.md) · [Test ve kapsam kaydı](PROGRESS.md)
 
 ## Burada ne yapabilirsin?
 
 - **Kökenini keşfet.** Turing’in sorusundan başlayıp bir makinenin becerilerini nasıl ölçebileceğini tartış.
 - **Bir modele görev ver.** Toplantı notundan görev listesi çıkaracak bir istem yaz, modelin yanıtını kaynak metinle karşılaştır.
 - **İlk modelini eğit.** Kurye yolculuklarının sürelerini değiştirerek tarayıcıda doğrusal regresyon uygula. Yeni bir mesafe için tahmin üret ve eğitim hatasını incele.
-- **Çalışmanı takip et.** On iki derste kendi çözümünü yaz, örnek yanıtı aç ve tamamladığın dersleri işaretle. İlerleme ve defter aynı tarayıcıda, cihazında saklanır. Tarayıcı verilerini silersen bu kayıtlar da silinir.
+- **Çalışmanı takip et.** 40 derste kendi çözümünü yaz, örnek yanıtı aç ve tamamladığın dersleri işaretle. İlerleme ve defter aynı tarayıcıda, cihazında saklanır. Tarayıcı verilerini silersen bu kayıtlar da silinir.
 
 ## Model seçme görevleri
 
@@ -68,13 +84,10 @@ Her senaryoda 12 sentetik gözlemin 8'i eğitim, 4'ü test için kullanılır. R
 
 ## Yerel çalıştırma
 
-Depoyu indir ve `index.html` dosyasını güncel bir tarayıcıda aç. Dersler ve model atölyesi çevrimdışı çalışır. Dış kaynakları okumak için internet bağlantısı gerekir. Proje HTML, CSS ve JavaScript ile hazırlanmıştır. Model eğitimi tarayıcıda gerçekleşir.
+Depoyu indir ve `index.html` dosyasını güncel bir tarayıcıda aç. Yerel dosyalarla dersler ve model atölyesi çevrimdışı çalışır. Python çalıştırma internet bağlantısı gerektirir. Dış kaynakları okumak için internet bağlantısı gerekir. Proje HTML, CSS ve JavaScript ile hazırlanmıştır. Model eğitimi tarayıcıda gerçekleşir.
 
 ## Türkçe okumalar
 
 - [TÜBİTAK Bilim Genç — Turing’den Bugüne Yapay Zekâ Testleri](https://bilimgenc.tubitak.gov.tr/makale/turingden-bugune-yapay-zeka-testleri)
 - [Microsoft Learn — İstem oluşturma](https://learn.microsoft.com/tr-tr/microsoft-copilot-studio/create-custom-prompt)
 - [Google for Developers — Doğrusal regresyon](https://developers.google.com/machine-learning/crash-course/linear-regression?hl=tr)
-
-
-

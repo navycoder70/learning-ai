@@ -1,0 +1,65 @@
+﻿* {
+  box-sizing: border-box;
+}
+header,
+main {
+  margin: auto;
+}
+progress {
+  accent-color: #6366f1;
+  width: min(360px, 100%);
+  display: block;
+}
+section {
+  margin: 24px 0;
+}
+.grid {
+  display: grid;
+  gap: 15px;
+}
+article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+article p {
+  flex: 1;
+}
+select,
+summary {
+  cursor: pointer;
+}
+.bar,
+.study-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+dialog button {
+  margin: 8px 8px 0 0;
+}
+.study-panel progress {
+  width: min(210px, 100%);
+  margin-top: 8px;
+}
+.workbook {
+  display: grid;
+  gap: 6px;
+  margin: 18px 0;
+}
+.workbook textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+a {
+  text-underline-offset: 4px;
+}
+.sources li {
+  margin: 12px 0;
+}
+#lesson {
+  max-height: 85dvh;
+  overflow: auto;
+}

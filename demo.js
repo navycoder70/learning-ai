@@ -27,6 +27,14 @@ function* demoSteps(dataset, x) {
   ];
 }
 function showStep(title, message, content, index) {
+  el("agentFlow")
+    .querySelectorAll("span")
+    .forEach((part, i) =>
+      part.classList.toggle(
+        "lit",
+        [[0], [1, 2], [2, 3], [1, 2, 3], [0]][index + 1].includes(i),
+      ),
+    );
   el("action").textContent = title;
   el("explain").textContent = message;
   el("payload").textContent =

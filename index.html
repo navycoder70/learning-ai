@@ -1,765 +1,698 @@
 ﻿<!doctype html>
 <html lang="tr">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  /><title>Learning AI · Türkçe yapay zekâ atölyesi</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: 0;
-      background: #f7f6ef;
-      color: #173e35;
-      font:
-        17px/1.6 system-ui,
-        sans-serif;
-    }
-    header,
-    main {
-      max-width: 1080px;
-      margin: auto;
-      padding: 22px 5%;
-    }
-    header {
-      border-bottom: 1px solid #c6cec4;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 750;
-    }
-    header span {
-      background: #184f40;
-      color: white;
-      padding: 4px 10px;
-      border-radius: 8px;
-    }
-    h1 {
-      font:
-        clamp(42px, 7vw, 76px)/1.03 Georgia,
-        serif;
-      letter-spacing: -0.05em;
-      margin: 35px 0 12px;
-    }
-    h2 {
-      font:
-        32px Georgia,
-        serif;
-    }
-    progress {
-      accent-color: #197757;
-      width: min(360px, 100%);
-      display: block;
-    }
-    section {
-      margin: 24px 0;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
-      gap: 15px;
-    }
-    article,
-    dialog {
-      background: #fffef8;
-      border: 1px solid #c7cec1;
-      border-radius: 16px;
-      padding: 23px;
-    }
-    article {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-    }
-    article p {
-      flex: 1;
-    }
-    small {
-      color: #456454;
-    }
-    h3 {
-      margin: 10px 0 0;
-      font-size: 22px;
-    }
-    button,
-    select {
-      font: inherit;
-      border-radius: 8px;
-      padding: 8px 14px;
-      cursor: pointer;
-    }
-    button {
-      background: #174e40;
-      color: white;
-      border: 0;
-    }
-    select {
-      background: white;
-      color: inherit;
-      border: 1px solid #acb9af;
-    }
-    .bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    dialog {
-      width: min(560px, 94vw);
-      color: inherit;
-    }
-    dialog::backdrop {
-      background: #102d25aa;
-    }
-    dialog button {
-      margin: 8px 8px 0 0;
-    }
-    footer {
-      margin: 32px 0;
-      color: #506459;
-    }
-    .study-panel {
-      background: #173e35;
-      color: #fffef8;
-      border-radius: 20px;
-      padding: 22px 26px;
-      display: flex;
-      gap: 18px;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-    }
-    .study-panel button {
-      background: #ddf391;
-      color: #16382e;
-    }
-    .study-panel progress {
-      width: 210px;
-      margin-top: 8px;
-    }
-    .workbook {
-      display: grid;
-      gap: 6px;
-      margin: 18px 0;
-    }
-    .workbook textarea {
-      font: inherit;
-      resize: vertical;
-      min-height: 100px;
-      padding: 12px;
-      border: 1px solid #829b90;
-      border-radius: 8px;
-    }
-    button:hover {
-      filter: brightness(1.12);
-    }
-    button:focus-visible,
-    select:focus-visible,
-    textarea:focus-visible {
-      outline: 3px solid #ab6514;
-      outline-offset: 3px;
-    }
-    article {
-      border-top: 4px solid #87a79a;
-    }
-    summary {
-      cursor: pointer;
-    }
-    nav {
-      margin-left: auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-    a {
-      color: #18553e;
-      text-underline-offset: 4px;
-    }
-    nav a {
-      font-size: 0.9rem;
-    }
-    header {
-      flex-wrap: wrap;
-    }
-    .sources li {
-      margin: 12px 0;
-    }
-    #lesson {
-      max-height: 85dvh;
-      overflow: auto;
-    }</style
-  ><link rel="stylesheet" href="studio.css" />
-  <header>
-    <span>AI</span> Learning AI
-    <nav>
-      <a href="#dersler">Dersler</a><a href="#atolye">Atölye</a
-      ><a href="#gorev">Görevler</a><a href="#mcp">MCP ajanı</a
-      ><a href="#kaynaklar">Kaynaklar</a>
-    </nav>
-  </header>
-  <main>
-    <div class="intro">
-      <h1>Veriden<br />tahmine.</h1>
-      <p>
-        Yapay zekânın nasıl doğduğunu keşfet, bir modele ne soracağını öğren ve
-        kendi verilerinle ilk tahmin modelini eğit.
-      </p>
-    </div>
-    <section id="atolye">
-      <div class="bar">
-        <h2>Model atölyesi</h2>
-        <button id="download">Raporu indir ↓</button>
-      </div>
-      <div class="bench">
-        <div class="controls">
-          <label>Örnek veri seti<select id="scenario"></select></label>
-          <label
-            >Model<select id="degree">
-              <option>Sabit ortalama</option>
-              <option selected>Doğrusal</option>
-              <option>İkinci derece</option>
-            </select></label
-          >
-          <label
-            ><span id="inputName"></span> · <output id="targetValue"></output
-            ><input type="range" id="target" min="1" max="12" value="4"
-          /></label>
-          <div class="task">
-            <b>Deney sorusu</b>
-            <p id="challenge"></p>
-          </div>
-        </div>
-        <div id="results">
-          <div class="metrics" aria-live="polite">
-            <div>Tahmin<strong id="prediction"></strong></div>
-            <div>Test hatası<strong id="score"></strong></div>
-          </div>
-          <b id="outputName"></b>
-          <canvas
-            id="plot"
-            aria-label="Seçilen modelin tahmin eğrisi ve gözlemler"
-          ></canvas>
-          <div class="key">
-            ● Eğitim　<span>■ Test</span>　<i>◯ Tahmin</i>　<b>━ Model</b>
-          </div>
-        </div>
-        <p id="invalid" role="alert" hidden>
-          Her gözlem için 0 ile 9999 arasında bir tam sayı gir.
-        </p>
-      </div>
-      <details id="editor">
-        <summary>Verileri düzenle · 12 gözlem</summary>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Learning AI · Türkçe yapay zekâ akademisi</title>
+    <meta
+      name="description"
+      content="Yapay zekâyı Türkçe ve ücretsiz öğren. Modelleri eğit, Python çalıştır, MCP ajanlarını adım adım keşfet."
+    />
+    <link rel="stylesheet" href="legacy.css" />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <aside id="rail">
+      <a href="#ana" class="logo"
+        ><i data-icon="BrainCircuit"></i>Learning AI</a
+      >
+      <nav id="links" aria-label="Bölümler"></nav>
+    </aside>
+    <button id="veil" aria-label="Menüyü kapat" hidden></button>
+    <header>
+      <button id="menu" aria-label="Menü" aria-controls="rail">
+        <i data-icon="Menu"></i>
+      </button>
+      <div id="crumb"></div>
+      <button id="find" aria-label="Ara">
+        <i data-icon="Search"></i><span>Ara　 Ctrl K</span></button
+      ><button id="theme" aria-label="Temayı değiştir"></button
+      ><a id="xp" href="#panel"></a
+      ><a href="#panel" aria-label="Profil"
+        ><i data-icon="CircleUserRound"></i
+      ></a>
+    </header>
+    <main>
+      <section hidden id="rota">
+        <h2>Yol haritaları</h2>
+        <p><a href="#panel">Beş soruyla rotanı bul →</a></p>
+        <div id="routeList"></div>
+      </section>
+      <section hidden id="test">
+        <h2>Test merkezi</h2>
+        <div id="modes"></div>
+        <div id="questions" aria-live="polite"></div>
+      </section>
+      <section hidden id="sozluk">
+        <h2>AI sözlüğü</h2>
+        <input
+          id="word"
+          type="search"
+          aria-label="Terim ara"
+          placeholder="Terim ara"
+        /><select id="letter" aria-label="Harf">
+          <option value="">Tüm harfler</option></select
+        ><select id="category" aria-label="Kategori">
+          <option value="">Tüm konular</option></select
+        ><label><input type="checkbox" id="stars" /> Favoriler</label>
+        <div id="termList"></div>
+      </section>
+      <section hidden id="lab">
+        <h2>Algoritma deneyleri</h2>
         <p>
-          Üstteki grafiğin yatay ekseni giriş değerini gösterir. Kutulardaki
-          gerçek sonuçları değiştirince modeller yeniden eğitilir. Değişiklikler
-          bu sayfa açıkken saklanır.
+          Basitleştirilmiş eğitim simülasyonları · Örnek değerler üzerinde
+          hesaplama
         </p>
-        <div id="data"></div>
-        <button id="reset">Örnek verileri geri yükle</button>
-      </details>
-      <div id="comparisonPanel" class="compare">
-        <div>
-          <h3>Hangi model daha iyi?</h3>
-          <p id="insight"></p>
-          <small
-            >Ortalama mutlak hata, tahminin gerçek değerden ortalama ne kadar
-            saptığını gösterir. Düşük değer daha iyidir. Her üçüncü gözlemi test
-            için ayırdık.</small
+        <div id="labChoice"></div>
+        <p id="purpose"></p>
+        <div id="params"></div>
+        <canvas id="experiment" aria-label="Deney grafiği"></canvas>
+        <div id="pipeline" hidden></div>
+        <pre id="labOutput" aria-live="polite"></pre>
+        <div id="pointInputs">
+          <label>X<input type="range" min="0" max="10" id="px" /></label
+          ><label>Y<input type="range" min="0" max="10" id="py" /></label
+          ><button id="place">Nokta yerleştir</button>
+        </div>
+        <div id="stepper">
+          <button id="play">Başlat</button> <button id="tick">Tek adım</button>
+        </div>
+        <button id="restoreLab">Örnek veriye dön</button>
+        <button id="related">İlgili ders</button>
+      </section>
+      <section hidden id="prompt">
+        <h2>Prompt atölyesi</h2>
+        <div class="split">
+          <div id="editorFields"></div>
+          <div>
+            <h3>Önce</h3>
+            <pre id="before">
+Bir kütüphane örneğini düzenleyebilir veya kendi istemini yazabilirsin.</pre>
+            <h3>Oluşturulan istem</h3>
+            <pre id="combined"></pre>
+            <p id="quality"></p>
+            <button id="copyPrompt">Kopyala</button>
+            <button id="storePrompt">Kaydet</button>
+          </div>
+        </div>
+        <h3>İstem kütüphanesi</h3>
+        <input
+          type="search"
+          id="promptSearch"
+          placeholder="İstem ara"
+          aria-label="İstem ara"
+        /><select id="promptType" aria-label="Kategori">
+          <option value="">Tüm kategoriler</option></select
+        ><label><input type="checkbox" id="liked" />Favoriler</label>
+        <div id="promptRows"></div>
+      </section>
+      <section hidden id="python">
+        <h2>Python atölyesi</h2>
+        <p>
+          Python ilk çalıştırmada internetten yüklenir. Alıştırmanın beklenen
+          çıktısı otomatik kontrol edilir.
+        </p>
+        <div id="pyTask"></div>
+        <p id="assignment"></p>
+        <div class="codeArea">
+          <pre id="highlight" aria-hidden="true"></pre>
+          <textarea
+            id="pythonCode"
+            spellcheck="false"
+            aria-label="Python kodu"
+            wrap="off"
+          ></textarea>
+        </div>
+        <button id="runPy">Çalıştır</button> <button id="stopPy">Durdur</button>
+        <button id="resetPy">Sıfırla</button>
+        <pre id="consolePy" role="status"></pre>
+      </section>
+      <section hidden id="projeler">
+        <h2>Gerçek hayat projeleri</h2>
+        <p>
+          Sentetik verilerle çalışan Python mini projeleri. İleri hazırlık
+          görevleri, daha büyük uygulamaların bir bileşenini ele alır.
+        </p>
+        <div id="projectList"></div>
+      </section>
+      <section hidden id="gunluk">
+        <h2>30 günde yapay zekâ</h2>
+        <p>
+          Günün dersini tamamla ve konu testinde en az dört doğru yap. Günlük 25
+          XP kazan.
+        </p>
+        <div id="days"></div>
+      </section>
+      <section hidden id="basari">
+        <h2>Başarılarım ve ilerleme raporu</h2>
+        <div id="awards"></div>
+        <a href="#panel">Yedek ve ders kayıtları →</a>
+      </section>
+      <section hidden id="araclar">
+        <h2>AI araçları</h2>
+        <p>
+          Bir iş seç, örnekle başla ve çıktıyı denetle. Dış servislerin hesap
+          koşulları farklı olabilir.
+        </p>
+        <div id="toolsList"></div>
+      </section>
+      <section hidden id="gundem">
+        <h2>AI gündemi</h2>
+        <p>Gelişmeleri doğrudan yayımlayan ekiplerden izle.</p>
+        <div class="tiles">
+          <a href="https://openai.com/news/"
+            ><strong>OpenAI</strong>Araştırma ve ürün duyuruları ↗</a
+          ><a href="https://huggingface.co/blog"
+            ><strong>Hugging Face</strong>Açık model çalışmaları ↗</a
+          ><a href="https://blog.modelcontextprotocol.io/"
+            ><strong>MCP</strong>Protokol güncellemeleri ↗</a
           >
         </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Model</th>
-              <th>Eğitim</th>
-              <th>Test</th>
-            </tr>
-          </thead>
-          <tbody id="comparison"></tbody>
-        </table>
-      </div>
-      <details>
-        <summary>Üç model nasıl öğreniyor?</summary>
+        <h3>Arşiv · 25 Kasım 2024</h3>
         <p>
-          <b>Sabit ortalama</b> her mesafe için eğitim sürelerinin ortalamasını
-          verir. Bu basit başlangıç, yeni yöntemlerin katkısını ölçmeyi sağlar.
+          Anthropic, uygulamaların araç ve veri kaynaklarıyla bağlantısı için
+          MCP’yi duyurdu.
+          <a href="https://www.anthropic.com/news/model-context-protocol"
+            >Duyuruyu oku ↗</a
+          >
         </p>
+        <a href="#mcp">Araç keşfini dene →</a>
+      </section>
+      <section hidden id="tarih">
+        <h2>Yapay zekâ tarihçesi</h2>
+        <h3>1950 · Bir makineyi nasıl sınarız?</h3>
         <p>
-          <b>Doğrusal model</b> her kilometrede aynı miktarda süre ekler.
-          Örneğin başlangıç 4 dakika ve her kilometre 3 dakikaysa 4 km için 4 +
-          3 × 4 = 16 dakika bulur.
+          Turing, yazışmaya dayalı bir deney önerdi.
+          <a
+            href="https://bilimgenc.tubitak.gov.tr/makale/turingden-bugune-yapay-zeka-testleri"
+            >TÜBİTAK Bilim Genç</a
+          >
         </p>
+        <h3>2017 · Transformer</h3>
         <p>
-          <b>İkinci derece model</b> girişin karesini de kullanır. Böylece öğlen
-          artan ve akşam azalan bisiklet talebi gibi eğrileri izleyebilir. İki
-          regresyon modeli de eğitimde hataların kareleri toplamını en aza
-          indirir.
+          Dizi işleme için dikkat mekanizmasını merkeze alan mimari tanıtıldı.
+          <a href="https://research.google/pubs/attention-is-all-you-need/"
+            >Makale ↗</a
+          >
         </p>
+        <h3>2023 · Gemini</h3>
         <p>
-          Dört test noktası küçük bir örnek oluşturur. Birçok modeli bu
-          noktalarla seçtiğinde son değerlendirme için yeni gözlemler topla.
+          Google, farklı veri türlerini işleyen Gemini ailesini duyurdu.
+          <a
+            href="https://blog.google/innovation-and-ai/technology/ai/google-gemini-ai/"
+            >Duyuru ↗</a
+          >
         </p>
-      </details>
-    </section>
+        <h3>2024 · Araçlar için ortak protokol</h3>
+        <p>
+          MCP ile istemci ve sunucu arasındaki araç çağrıları standart bir biçim
+          kazandı. <a href="#mcp">Deneyi aç</a>
+        </p>
+      </section>
+      <section hidden id="sss">
+        <h2>Sıkça sorulan sorular</h2>
+        <details>
+          <summary>Üye olmam gerekiyor mu?</summary>
+          Hayır. Dersler ve tarayıcı deneyleri ücretsiz. Python çalıştırmak için
+          internet bağlantısı gerekir.
+        </details>
+        <details>
+          <summary>Cihazımı değiştirirsem?</summary>
+          Öğrenme panelinden JSON yedeğini indirip yeni cihazda yükle. Notların
+          da bu dosyada yer alır.
+        </details>
+        <details>
+          <summary>Kod bilmeden nereden başlamalıyım?</summary>
+          <a href="#rota">Yol haritalarında</a> Yazılım Bilmeden AI Kullanımı
+          rotasını seç.
+        </details>
+        <details>
+          <summary>Modelin yanıtı neden farklı olabilir?</summary>
+          Atölyede verileri değiştirebilirsin. Görevler ve ajan,
+          karşılaştırmanın tekrarlanabilmesi için başlangıç verilerini kullanır.
+        </details>
+      </section>
+      <section hidden id="meslek">
+        <h2>Mesleğine göre öğren</h2>
+        <div id="jobs"></div>
+      </section>
+      <section hidden id="insan">
+        <h2>İnsan mı, yapay zekâ mı?</h2>
+        <p>
+          Dört kısa metnin kaynağını tahmin et. İki alıntı Ömer Seyfettin’in
+          Kaşağı öyküsünden, iki örnek bu etkinlik için yapay zekâyla yazıldı.
+        </p>
+        <div id="guessText" class="box"></div>
+      </section>
+      <section id="ana">
+        <div class="hero">
+          <div>
+            <h1>Yapay zekâyı öğrenmenin <em>en anlaşılır yolu.</em></h1>
+            <p>
+              Sıfırdan başla, interaktif deneylerle öğren, gerçek projeler
+              geliştir. Tamamen Türkçe ve ücretsiz.
+            </p>
+            <div class="actions">
+              <button id="start">Ücretsiz Öğrenmeye Başla</button
+              ><a href="#atolye">Laboratuvarı Keşfet ↗</a>
+            </div>
+          </div>
+          <div id="neural">
+            <canvas
+              id="net"
+              aria-label="Etkileşimli sinir ağı"
+              role="img"
+            ></canvas
+            ><label
+              >Giriş sinyali
+              <input
+                type="range"
+                min="-100"
+                max="100"
+                value="60"
+                id="signal" /></label
+            ><output id="out"></output
+            ><small
+              >Bir nörona veya bağlantıya dokunarak sinyalini kapat veya tekrar
+              aç.</small
+            ><button id="neuron">Nöron değiştir</button> ·
+            <button id="edge">Bağlantı değiştir</button>
+          </div>
+        </div>
+        <div class="bar">
+          <h2>Nereden başlamalıyım?</h2>
+          <a href="#panel">Öğrenme panelim →</a>
+        </div>
+        <div class="tiles" id="shortcuts"></div>
+        <div id="today"></div>
+      </section>
+      <section hidden id="panel">
+        <h2>Öğrenme panelim</h2>
+        <div id="stats"></div>
+        <div id="profile"></div>
+        <h3>İlerleme yedeği</h3>
+        <p>
+          Notlar ve ilerleme bu tarayıcıda saklanır. İçe aktardığın yedek
+          geçerli kayıtların yerini alır.
+        </p>
+        <button id="exportData">JSON indir</button>
+        <label
+          >Yedek yükle <input type="file" accept=".json" id="importData"
+        /></label>
+      </section>
+      <section hidden id="atolye">
+        <div class="bar">
+          <h2>Model atölyesi</h2>
+          <button id="download">Raporu indir ↓</button>
+        </div>
+        <div class="bench">
+          <div class="controls">
+            <label>Örnek veri seti<select id="scenario"></select></label>
+            <label
+              >Model<select id="degree">
+                <option>Sabit ortalama</option>
+                <option selected>Doğrusal</option>
+                <option>İkinci derece</option>
+              </select></label
+            >
+            <label
+              ><span id="inputName"></span> · <output id="targetValue"></output
+              ><input type="range" id="target" min="1" max="12" value="4"
+            /></label>
+            <div class="task">
+              <b>Deney sorusu</b>
+              <p id="challenge"></p>
+            </div>
+          </div>
+          <div id="results">
+            <div class="metrics" aria-live="polite">
+              <div>Tahmin<strong id="prediction"></strong></div>
+              <div>Test hatası<strong id="score"></strong></div>
+            </div>
+            <b id="outputName"></b>
+            <canvas
+              id="plot"
+              aria-label="Seçilen modelin tahmin eğrisi ve gözlemler"
+            ></canvas>
+            <div class="key">
+              ● Eğitim　<span>■ Test</span>　<i>◯ Tahmin</i>　<b>━ Model</b>
+            </div>
+          </div>
+          <p id="invalid" role="alert" hidden>
+            Her gözlem için 0 ile 9999 arasında bir tam sayı gir.
+          </p>
+        </div>
+        <details id="editor">
+          <summary>Verileri düzenle · 12 gözlem</summary>
+          <p>
+            Üstteki grafiğin yatay ekseni giriş değerini gösterir. Kutulardaki
+            gerçek sonuçları değiştirince modeller yeniden eğitilir.
+            Değişiklikler bu sayfa açıkken saklanır.
+          </p>
+          <div id="data"></div>
+          <button id="reset">Örnek verileri geri yükle</button>
+        </details>
+        <div id="comparisonPanel" class="compare">
+          <div>
+            <h3>Hangi model daha iyi?</h3>
+            <p id="insight"></p>
+            <small
+              >Ortalama mutlak hata, tahminin gerçek değerden ortalama ne kadar
+              saptığını gösterir. Düşük değer daha iyidir. Her üçüncü gözlemi
+              test için ayırdık.</small
+            >
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Eğitim</th>
+                <th>Test</th>
+              </tr>
+            </thead>
+            <tbody id="comparison"></tbody>
+          </table>
+        </div>
+        <details>
+          <summary>Üç model nasıl öğreniyor?</summary>
+          <p>
+            <b>Sabit ortalama</b> her mesafe için eğitim sürelerinin
+            ortalamasını verir. Bu basit başlangıç, yeni yöntemlerin katkısını
+            ölçmeyi sağlar.
+          </p>
+          <p>
+            <b>Doğrusal model</b> her kilometrede aynı miktarda süre ekler.
+            Örneğin başlangıç 4 dakika ve her kilometre 3 dakikaysa 4 km için 4
+            + 3 × 4 = 16 dakika bulur.
+          </p>
+          <p>
+            <b>İkinci derece model</b> girişin karesini de kullanır. Böylece
+            öğlen artan ve akşam azalan bisiklet talebi gibi eğrileri
+            izleyebilir. İki regresyon modeli de eğitimde hataların kareleri
+            toplamını en aza indirir.
+          </p>
+          <p>
+            Dört test noktası küçük bir örnek oluşturur. Birçok modeli bu
+            noktalarla seçtiğinde son değerlendirme için yeni gözlemler topla.
+          </p>
+        </details>
+      </section>
 
-    <section id="gorev">
-      <div class="bar">
-        <h2>Sen hangi modeli seçerdin?</h2>
-        <strong id="record"></strong>
-      </div>
-      <p>
-        Sekiz eğitim noktasına bak. Dört gizli gözlemde en az hata yapacağını
-        düşündüğün modeli seç. Ajanın kararıyla karşılaştır.
-      </p>
-      <div id="rounds" role="group" aria-label="Görevler"></div>
-      <div class="match">
-        <div>
-          <h3 id="caseName"></h3>
-          <small id="axes"></small>
-          <canvas id="casePlot" role="img"></canvas>
-          <div class="key">
-            ● Eğitim <span id="testLegend" hidden>　■ Test　</span
-            ><b>━ Seçtiğin model</b>
+      <section hidden id="gorev">
+        <div class="bar">
+          <h2>Sen hangi modeli seçerdin?</h2>
+          <strong id="record"></strong>
+        </div>
+        <p>
+          Sekiz eğitim noktasına bak. Dört gizli gözlemde en az hata yapacağını
+          düşündüğün modeli seç. Ajanın kararıyla karşılaştır.
+        </p>
+        <div id="rounds" role="group" aria-label="Görevler"></div>
+        <div class="match">
+          <div>
+            <h3 id="caseName"></h3>
+            <small id="axes"></small>
+            <canvas id="casePlot" role="img"></canvas>
+            <div class="key">
+              ● Eğitim <span id="testLegend" hidden>　■ Test　</span
+              ><b>━ Seçtiğin model</b>
+            </div>
+          </div>
+          <div class="choices">
+            <fieldset>
+              <legend>Eğriyi dene</legend>
+              <label
+                ><input type="radio" name="guess" value="0" /> Sabit
+                ortalama</label
+              >
+              <label
+                ><input type="radio" name="guess" value="1" /> Doğrusal</label
+              >
+              <label
+                ><input type="radio" name="guess" value="2" /> İkinci
+                derece</label
+              >
+            </fieldset>
+            <button id="judge">Karşılaştır</button>
+            <div role="status" id="verdict"></div>
+            <button id="nextCase" hidden>Sonraki görev →</button>
           </div>
         </div>
-        <div class="choices">
-          <fieldset>
-            <legend>Eğriyi dene</legend>
-            <label
-              ><input type="radio" name="guess" value="0" /> Sabit
-              ortalama</label
-            >
-            <label
-              ><input type="radio" name="guess" value="1" /> Doğrusal</label
-            >
-            <label
-              ><input type="radio" name="guess" value="2" /> İkinci
-              derece</label
-            >
-          </fieldset>
-          <button id="judge">Karşılaştır</button>
-          <div role="status" id="verdict"></div>
-          <button id="nextCase" hidden>Sonraki görev →</button>
-        </div>
-      </div>
-    </section>
-    <section id="mcp">
-      <h2>MCP ajanı nasıl çalışır?</h2>
-      <p>
-        Bir ajana “Bu veri için en düşük hatalı modeli seç ve tahmin yap”
-        görevini ver. Model Context Protocol (MCP), ajanın araçları keşfetmesini
-        ve çağırmasını sağlayan iletişim standardıdır.
-      </p>
-      <div class="agent-grid">
-        <div>
-          <label>Örnek veri seti<select id="agentDataset"></select></label>
-          <label
-            ><span id="agentInput"></span> · <output id="agentValue"></output>
-            <input id="agentX" type="range" min="1" max="12" value="10"
-          /></label>
-          <ol id="steps">
-            <li>Araçları keşfet</li>
-            <li>Üç modeli karşılaştır</li>
-            <li>En iyi sonucu veren modelle tahmin yap</li>
-            <li>Sonucu açıkla</li>
-          </ol>
-          <button id="advance">Ajanı başlat</button>
-          <button id="restart">Sıfırla</button>
-        </div>
-        <div class="console" aria-live="polite">
-          <small>Tarayıcı simülasyonu · Hazır veriler</small>
-          <h3 id="action"></h3>
-          <p id="explain"></p>
-          <pre id="payload"></pre>
-        </div>
-      </div>
-      <details>
-        <summary>Kendi bilgisayarında MCP ajanı kur</summary>
+      </section>
+      <section hidden id="mcp">
+        <h2>MCP ajanı nasıl çalışır?</h2>
         <p>
-          Bu demo hesaplamaları tarayıcıda yapar. Gerçek MCP mesajlarını görmek
-          için Node.js 20 veya üzeriyle aşağıdaki komutları bir terminalde
-          çalıştır.
+          Bir ajana “Bu veri için en düşük hatalı modeli seç ve tahmin yap”
+          görevini ver. Model Context Protocol (MCP), ajanın araçları
+          keşfetmesini ve çağırmasını sağlayan iletişim standardıdır.
         </p>
-        <pre>
+        <div class="flow" id="agentFlow">
+          <span>Ajan</span> → <span>MCP istemcisi</span> ⇄ <span>Sunucu</span> →
+          <span>Araç</span>
+        </div>
+        <div class="agent-grid">
+          <div>
+            <label>Örnek veri seti<select id="agentDataset"></select></label>
+            <label
+              ><span id="agentInput"></span> · <output id="agentValue"></output>
+              <input id="agentX" type="range" min="1" max="12" value="10"
+            /></label>
+            <ol id="steps">
+              <li>Araçları keşfet</li>
+              <li>Üç modeli karşılaştır</li>
+              <li>En iyi sonucu veren modelle tahmin yap</li>
+              <li>Sonucu açıkla</li>
+            </ol>
+            <button id="advance">Ajanı başlat</button>
+            <button id="restart">Sıfırla</button>
+          </div>
+          <div class="console" aria-live="polite">
+            <small>Tarayıcı simülasyonu · Hazır veriler</small>
+            <h3 id="action"></h3>
+            <p id="explain"></p>
+            <pre id="payload"></pre>
+          </div>
+        </div>
+        <details>
+          <summary>Kendi bilgisayarında MCP ajanı kur</summary>
+          <p>
+            Bu demo hesaplamaları tarayıcıda yapar. Gerçek MCP mesajlarını
+            görmek için Node.js 20 veya üzeriyle aşağıdaki komutları bir
+            terminalde çalıştır.
+          </p>
+          <pre>
 git clone https://github.com/navycoder70/learning-ai.git
 cd learning-ai/mcp
 npm ci
 npm start</pre>
-        <h3>Kararı yerel dil modeline bırak</h3>
-        <p>
-          Ollama çalışıyorsa araç çağrısını destekleyen kurulu bir model seç.
-          <code>ollama list</code> çıktısındaki model adını aşağıdaki komutta
-          kullan. Komut, seçtiğin veri seti ve girişe göre güncellenir.
-        </p>
-        <pre id="localCommand"></pre>
-        <p>
-          Modelin hangi aracı çağırdığını terminalde izle. Önce hata tablosunu,
-          sonra model kimliğini kontrol et. Sayısal sonucu yukarıdaki adımlarla
-          karşılaştır.
-          <a href="https://docs.ollama.com/capabilities/tool-calling"
-            >Ollama araç çağrıları</a
-          >
-        </p>
-        <p>
-          Başka bir deney için <code>npm start -- 0 4</code> yaz. İlk sayı kurye
-          veri setini, ikinci sayı 4 km mesafeyi seçer.
-        </p>
-        <ol>
+          <h3>Kararı yerel dil modeline bırak</h3>
+          <p>
+            Ollama çalışıyorsa araç çağrısını destekleyen kurulu bir model seç.
+            <code>ollama list</code> çıktısındaki model adını aşağıdaki komutta
+            kullan. Komut, seçtiğin veri seti ve girişe göre güncellenir.
+          </p>
+          <pre id="localCommand"></pre>
+          <p>
+            Modelin hangi aracı çağırdığını terminalde izle. Önce hata
+            tablosunu, sonra model kimliğini kontrol et. Sayısal sonucu
+            yukarıdaki adımlarla karşılaştır.
+            <a href="https://docs.ollama.com/capabilities/tool-calling"
+              >Ollama araç çağrıları</a
+            >
+          </p>
+          <p>
+            Başka bir deney için <code>npm start -- 0 4</code> yaz. İlk sayı
+            kurye veri setini, ikinci sayı 4 km mesafeyi seçer.
+          </p>
+          <ol>
+            <li>
+              <strong>Aracı tanımla.</strong> Sunucuda
+              <code>predict</code> aracının veri seti, model ve giriş değerini
+              doğrula.
+              <a
+                href="https://github.com/navycoder70/learning-ai/blob/main/mcp/server.js"
+                >Sunucuyu incele</a
+              >
+            </li>
+            <li>
+              <strong>İstemciyi bağla.</strong> Yerel sunucuyu ayrı bir süreçte
+              başlat. İstemci, standart giriş ve çıkış üzerinden konuşur.
+              <a
+                href="https://github.com/navycoder70/learning-ai/blob/main/mcp/agent.js"
+                >İstemciyi incele</a
+              >
+            </li>
+            <li>
+              <strong>Karar kuralını yaz.</strong> Burada ajan en düşük test
+              hatasını seçer. Dil modeli kullanan bir ajanda modele araç
+              şemalarını ve görevi verirsin. Modelin istediği çağrıyı doğrular,
+              aracı çalıştırır ve sonucu modele geri gönderirsin. Yanıt
+              ürettiğinde veya adım sınırına ulaştığında döngüyü bitirirsin.
+              <a
+                href="https://github.com/navycoder70/learning-ai/blob/main/engine.js"
+                >Karar kodunu incele</a
+              >
+            </li>
+          </ol>
+          <p>
+            Resmî MCP kılavuzları ·
+            <a href="https://modelcontextprotocol.io/docs/develop/build-server"
+              >Sunucu</a
+            >
+            ·
+            <a href="https://modelcontextprotocol.io/docs/develop/build-client"
+              >İstemci</a
+            >
+          </p>
+        </details>
+      </section>
+      <section hidden id="dersler">
+        <section class="study-panel" aria-label="Çalışma ilerlemem">
+          <div>
+            <strong id="count"></strong
+            ><progress
+              id="meter"
+              value="0"
+              max="6"
+              aria-label="Tamamlanan dersler"
+            ></progress>
+          </div>
+          <button id="resume"></button>
+        </section>
+        <div class="bar">
+          <h2>Derslerim</h2>
+          <select id="filter" aria-label="Ders durumuna göre filtrele">
+            <option>Tüm dersler</option>
+            <option>Başlanmadı</option>
+            <option>Çalışıyorum</option>
+            <option>Tamamlandı</option>
+          </select>
+        </div>
+        <div class="grid" id="cards"></div>
+      </section>
+      <section hidden id="kaynaklar" class="sources">
+        <h2>Türkçe kaynak kütüphanesi</h2>
+        <h3>Birincil kaynaklar</h3>
+        <div id="refs"></div>
+        <script type="application/json" id="resourceData">
+          [
+            [
+              "Google Makine Öğrenmesi Sözlüğü",
+              "https://developers.google.com/machine-learning/glossary?hl=tr",
+              "Kavram karşılıkları ve formüller"
+            ],
+            [
+              "Python belgeleri",
+              "https://docs.python.org/tr/3/tutorial/",
+              "Döngüler, veri yapıları ve fonksiyonlar"
+            ],
+            [
+              "scikit-learn",
+              "https://scikit-learn.org/stable/user_guide.html",
+              "Sınıflandırma, kümeleme ve model seçimi"
+            ],
+            ["PyTorch", "https://pytorch.org/tutorials/", "Sinir ağı eğitimi"],
+            [
+              "Hugging Face",
+              "https://huggingface.co/docs/course/chapter6/5",
+              "Belirteç çiftlerini birleştirme"
+            ],
+            [
+              "Microsoft Learn",
+              "https://learn.microsoft.com/tr-tr/azure/search/retrieval-augmented-generation-overview",
+              "Belge tabanlı yanıt üretimi"
+            ],
+            [
+              "MCP",
+              "https://modelcontextprotocol.io/docs/learn/architecture",
+              "İstemci ve sunucu mimarisi"
+            ],
+            [
+              "Ollama",
+              "https://docs.ollama.com/capabilities/tool-calling",
+              "Yerel araç çağrıları"
+            ],
+            [
+              "Pyodide",
+              "https://pyodide.org/en/stable/usage/webworker.html",
+              "Python ve Web Worker"
+            ]
+          ]
+        </script>
+        <ul>
           <li>
-            <strong>Aracı tanımla.</strong> Sunucuda
-            <code>predict</code> aracının veri seti, model ve giriş değerini
-            doğrula.
+            Makine zekâsını ölçme fikrinin nereden geldiğini keşfet.
             <a
-              href="https://github.com/navycoder70/learning-ai/blob/main/mcp/server.js"
-              >Sunucuyu incele</a
+              href="https://bilimgenc.tubitak.gov.tr/makale/turingden-bugune-yapay-zeka-testleri"
+              >TÜBİTAK Bilim Genç · Turing’den Bugüne Yapay Zekâ Testleri</a
             >
           </li>
           <li>
-            <strong>İstemciyi bağla.</strong> Yerel sunucuyu ayrı bir süreçte
-            başlat. İstemci, standart giriş ve çıkış üzerinden konuşur.
+            Talimatlarını örneklerle geliştirmek için bir uygulama kılavuzu.
             <a
-              href="https://github.com/navycoder70/learning-ai/blob/main/mcp/agent.js"
-              >İstemciyi incele</a
+              href="https://learn.microsoft.com/tr-tr/microsoft-copilot-studio/create-custom-prompt"
+              >Microsoft Learn · İstem oluşturma</a
             >
           </li>
           <li>
-            <strong>Karar kuralını yaz.</strong> Burada ajan en düşük test
-            hatasını seçer. Dil modeli kullanan bir ajanda modele araç
-            şemalarını ve görevi verirsin. Modelin istediği çağrıyı doğrular,
-            aracı çalıştırır ve sonucu modele geri gönderirsin. Yanıt
-            ürettiğinde veya adım sınırına ulaştığında döngüyü bitirirsin.
+            Atölyede kullandığın eğim ve sabit terimi grafiklerle incele.
             <a
-              href="https://github.com/navycoder70/learning-ai/blob/main/engine.js"
-              >Karar kodunu incele</a
+              href="https://developers.google.com/machine-learning/crash-course/linear-regression?hl=tr"
+              >Google · Doğrusal regresyon</a
             >
           </li>
-        </ol>
-        <p>
-          Resmî MCP kılavuzları ·
-          <a href="https://modelcontextprotocol.io/docs/develop/build-server"
-            >Sunucu</a
-          >
-          ·
-          <a href="https://modelcontextprotocol.io/docs/develop/build-client"
-            >İstemci</a
-          >
-        </p>
+        </ul>
+      </section>
+      <footer>
+        İçerik güncellemesi · 25 Aralık 2026 · İlerlemen bu tarayıcıda saklanır.
+        Dersler herkese ücretsizdir.
+      </footer>
+    </main>
+    <dialog id="lesson" aria-labelledby="title">
+      <small id="topic"></small>
+      <h2 id="title"></h2>
+      <div id="explainLevel"></div>
+      <p id="body" hidden></p>
+      <h3>Günlük hayattan örnekler</h3>
+      <ul id="examples"></ul>
+      <h3>Alıştırma</h3>
+      <p id="exercise"></p>
+      <label class="workbook"
+        >Çözüm defterim<textarea
+          id="notes"
+          placeholder="Yanıtını veya yeniden bakmak istediğin noktayı yaz…"
+        ></textarea>
+      </label>
+      <details>
+        <summary>Örnek yanıtı gör</summary>
+        <p id="answer"></p>
       </details>
-    </section>
-    <section class="study-panel" aria-label="Çalışma ilerlemem">
-      <div>
-        <strong id="count"></strong
-        ><progress
-          id="meter"
-          value="0"
-          max="6"
-          aria-label="Tamamlanan dersler"
-        ></progress>
-      </div>
-      <button id="resume"></button>
-    </section>
-    <div class="bar">
-      <h2 id="dersler">Derslerim</h2>
-      <select id="filter" aria-label="Ders durumuna göre filtrele">
-        <option>Tüm dersler</option>
-        <option>Başlanmadı</option>
-        <option>Çalışıyorum</option>
-        <option>Tamamlandı</option>
-      </select>
-    </div>
-    <div class="grid" id="cards"></div>
-    <section id="kaynaklar" class="sources">
-      <h2>Türkçe kaynak kütüphanesi</h2>
-      <ul>
-        <li>
-          Makine zekâsını ölçme fikrinin nereden geldiğini keşfet.
-          <a
-            href="https://bilimgenc.tubitak.gov.tr/makale/turingden-bugune-yapay-zeka-testleri"
-            >TÜBİTAK Bilim Genç · Turing’den Bugüne Yapay Zekâ Testleri</a
-          >
-        </li>
-        <li>
-          Talimatlarını örneklerle geliştirmek için bir uygulama kılavuzu.
-          <a
-            href="https://learn.microsoft.com/tr-tr/microsoft-copilot-studio/create-custom-prompt"
-            >Microsoft Learn · İstem oluşturma</a
-          >
-        </li>
-        <li>
-          Atölyede kullandığın eğim ve sabit terimi grafiklerle incele.
-          <a
-            href="https://developers.google.com/machine-learning/crash-course/linear-regression?hl=tr"
-            >Google · Doğrusal regresyon</a
-          >
-        </li>
-      </ul>
-    </section>
-    <footer>
-      İlerlemen bu tarayıcıda saklanır. Dersler herkese ücretsizdir.
-    </footer>
-  </main>
-  <dialog id="lesson" aria-labelledby="title">
-    <small id="topic"></small>
-    <h2 id="title"></h2>
-    <p id="body"></p>
-    <h3>Günlük hayattan örnekler</h3>
-    <ul id="examples"></ul>
-    <h3>Alıştırma</h3>
-    <p id="exercise"></p>
-    <label class="workbook"
-      >Çözüm defterim<textarea
-        id="notes"
-        placeholder="Yanıtını veya yeniden bakmak istediğin noktayı yaz…"
-      ></textarea>
-    </label>
-    <details>
-      <summary>Örnek yanıtı gör</summary>
-      <p id="answer"></p>
-    </details>
-    <button id="toggle"></button><button id="closeLesson">Kapat</button>
-  </dialog>
-  <script>
-    const lessons = [
-      [
-        "Temeller",
-        "Örneklerden öğrenmek",
-        "Bir model geçmiş örneklerdeki düzenleri kullanarak yeni girdiler için tahmin üretir. Bir spam filtresi, daha önce etiketlenmiş iletilerdeki sözcüklerden yararlanabilir.",
-        "Bir spam filtresinin girdisi ve tahmin ettiği çıktı nedir?",
-        "Girdi e-postanın metni, çıktı ise iletinin spam olma tahminidir.",
-      ],
-      [
-        "Veri",
-        "Özellik ve hedef",
-        "Bir evin fiyatını tahmin ederken alan ve oda sayısı özelliklerdir. Geçmiş satış fiyatı eğitim sırasında modele gösterilen hedeftir.",
-        "Bisiklet kiralama talebini tahmin etmek için iki özellik ve bir hedef seç.",
-        "Hava sıcaklığı ve haftanın günü özellik, o gün kiralanan bisiklet sayısı hedef olabilir.",
-      ],
-      [
-        "Öğrenme",
-        "Eğitim ve test",
-        "Bir öğrenci aynı soruları ezberleyebilir. Model de eğitim örneklerine fazla uyum sağlayabilir. Ayırdığın test verisi, yeni örneklerdeki başarıyı ölçmeni sağlar.",
-        "Gelecek ayın satışını tahmin ederken son ayı hangi gruba ayırırsın?",
-        "Son ayı test için ayırır, modeli önceki aylarda eğitirim. Böylece geleceği tahmin etme koşullarını taklit ederim.",
-      ],
-      [
-        "Tahmin",
-        "Doğrusal model",
-        "Bir tahmin kuralı sabit bir değerle başlayıp her birim için aynı miktarı ekleyebilir. Örneğin teslimat ücreti 30 TL başlangıç ve kilometre başına 5 TL olarak modellenebilir.",
-        "Bu modele göre 4 kilometrelik teslimat kaç TL tutar?",
-        "30 + 4 × 5 = 50 TL.",
-      ],
-      [
-        "Değerlendirme",
-        "Tahmin hatası",
-        "Mutlak hata, tahmin ile gerçek değer arasındaki farkın büyüklüğüdür. Hataların ortalaması modelin tipik sapmasını hedefin biriminde özetler.",
-        "Gerçek süreler 10 ve 20 dakika, tahminler 12 ve 16 dakika. Ortalama mutlak hata kaçtır?",
-        "Hatalar 2 ve 4 dakikadır. Ortalamaları 3 dakikadır.",
-      ],
-      [
-        "Uygulama",
-        "İlk model raporum",
-        "Bir deneyi paylaşırken soruyu, veriyi, karşılaştırma yöntemini ve sonucu birlikte yaz. Basit bir başlangıç tahmini daha karmaşık bir modelin katkısını ölçmene yardım eder.",
-        "Bir yolculuk süresi modeli ortalama 4 dakika, sabit tahmin ise 6 dakika hata yaptı. Tek cümlelik sonuç yaz.",
-        "Aynı test yolculuklarında model, sabit tahmine göre ortalama mutlak hatayı 2 dakika azalttı.",
-      ],
-    ];
-    lessons.push(
-      [
-        "Tarihçe",
-        "Bir makineyi nasıl sınarız?",
-        "1950’de Alan Turing, yazışma yoluyla bir makinenin yanıtlarının insan yanıtlarından ayırt edilip edilemeyeceğini sordu. Bu deney, makine zekâsını gözlenebilir bir görev üzerinden tartışmaya açtı. Bugün bir sistemi değerlendirirken önce hangi beceriyi ölçeceğimizi seçeriz.",
-        "Bir sohbet sistemi için akıcı yazma ve doğru bilgi verme becerilerini nasıl ayrı ayrı ölçersin?",
-        "Okuyuculara yanıtın anlaşılırlığını puanlatırım. Ardından yanıttaki iddiaları bir başvuru metniyle tek tek karşılaştırırım.",
-      ],
-      [
-        "Kullanım",
-        "İlk istemini tasarla",
-        "Bir dil modeline görev verirken elindeki malzemeyi, beklediğin çıktıyı ve başarı ölçütünü belirt. Örneğin bir toplantı notundan görev listesi çıkarırken her görevin yanına notta geçen sorumluyu yazmasını iste.",
-        "“Pazartesi Ece taslağı paylaşacak. Test günü henüz belli değil.” Bu not için bir istem yaz.",
-        "Verilen nottan görev, sorumlu ve tarih sütunları olan bir tablo çıkar. Metinde bulunmayan alanlara “belirtilmedi” yaz. Her satır için dayandığın ifadeyi alıntıla.",
-      ],
-      [
-        "Kullanım",
-        "Yanıtı kanıtla denetle",
-        "Bir model, bir metni özetlerken eksik bir bilgiyi makul görünen bir ayrıntıyla doldurabilir. Özetteki kişi, sayı ve tarihleri kaynak metindeki ifadelerle eşleştir.",
-        "Önceki dersteki toplantı notunu özetleyen bir araç “Test salı günü” dedi. Bunu rapora nasıl geçirirsin?",
-        "Notta test gününün henüz belli olmadığı yazıyor. Rapora “Test tarihi belirtilmedi” yazar ve kesin tarih için ekipten doğrulama isterim.",
-      ],
-    );
-    const examples = [
-      [
-        "Bir müzik uygulaması, daha önce sonuna kadar dinlediğin şarkılardan hangilerini sevebileceğini tahmin eder.",
-        "Bir kamera, üzerinde kusur işaretlenmiş ürün fotoğraflarından çizikleri tanımayı öğrenir.",
-      ],
-      [
-        "Bir kafenin günlük süt tüketimini tahmin ederken hava sıcaklığı ve haftanın günü özellik, kullanılan litre hedeftir.",
-        "Bir mesajı sınıflandırırken metin girdi, “şikâyet” veya “öneri” etiketi hedeftir.",
-      ],
-      [
-        "Aynı fotoğrafın kırpılmış sürümü testteyse model tanıdığı bir görüntüyle karşılaşır. İki sürümü aynı grupta tut.",
-        "Ocak ve şubat siparişleriyle eğitilen modeli martta dene. Nisan verisini son değerlendirmeye ayır.",
-      ],
-      [
-        "Saatlik 80 TL ve açılış ücreti 20 TL olan bir stüdyoda iki saat 180 TL tutar.",
-        "Depoda 100 litre su varsa ve dakikada 4 litre akıyorsa 10 dakika sonra 60 litre kalır. Bu kuralı depo boşalana kadar kullanabilirsin.",
-      ],
-      [
-        "Gerçek satış 80, tahmin 95 ise mutlak hata 15 üründür. Tahmin 65 olduğunda da hata 15 olur.",
-        "Bir tahmin 5 dakika erken, diğeri 5 dakika geç geldi. İşaretli farkların ortalaması sıfır olsa da ortalama mutlak hata 5 dakikadır.",
-      ],
-      [
-        "“Dört test gününde günlük satış hatası 12 üründen 9 ürüne düştü. Bayram günleri henüz denenmedi.” Bu rapor ölçümü ve sınırını birlikte verir.",
-        "“Yeni model eğitimde 2, testte 11 dakika hata yaptı. Sabit tahmin testte 8 dakika hata verdi.” Bu deneyde basit yöntemi seçmek makul.",
-      ],
-      [
-        "Bir insan gibi selam veren bir botu sınamak için beklenmedik bir takip sorusu sor. Yanıt önceki konuşmayla tutarlı mı?",
-        "Bir çeviri modelinin akıcılığını ve sayıların korunmasını ayrı değerlendir. “15 kutu” ifadesi “50 kutu” olmuşsa akıcı bir cümle bile hatalıdır.",
-      ],
-      [
-        "“Bu Python fonksiyonu için boş liste, tek eleman ve tekrarlı değer içeren üç test yaz. Beklenen sonuçları açıkla.”",
-        "“Bu iş ilanındaki becerileri zorunlu ve tercih edilen olarak ayır. Her beceri için ilandan kısa bir kanıt ekle.”",
-      ],
-      [
-        "Bir özet bütçenin yüzde 20 arttığını söylüyor. Tutar 100’den 110’a çıktıysa gerçek artış yüzde 10’dur.",
-        "Bir araç toplantıyı kesinleşmiş gösterdi. E-postada “perşembe uygun mu?” yazıyorsa tarihi öneri olarak kaydet.",
-      ],
-    ];
-    lessons.push(
-      [
-        "MCP",
-        "Ajan, istemci ve sunucu",
-        "Ajan hangi adımı atacağına karar verir. İstemci MCP mesajlarını iletir. Sunucu belirli bir işi yapan araçları sunar. Örneğin bir rapor ajanı hesaplama işini sunucudaki bir araca bırakabilir.",
-        "En düşük hatalı modeli seçen ve bu modelle tahmin alan bir sistemde seçim kimin görevi?",
-        "Sunucu hataları hesaplar. Ajan sonuçları karşılaştırır. İstemci seçilen modelin kimliğini sunucuya taşır.",
-      ],
-      [
-        "MCP",
-        "Araç şeması tasarla",
-        "Bir aracın adı, açıklaması ve kabul ettiği girdiler ajanın onu doğru çağırmasına yardım eder. Sunucu değerleri çalıştırmadan önce şemaya göre denetler.",
-        "Ajan predict aracına x için 30 gönderiyor. Atölye 1–12 arasını destekliyorsa ne yapmalı?",
-        "Sunucu çağrıyı reddeder. Ajan desteklenen aralığı bildirir ve yeni bir değer ister.",
-      ],
-      [
-        "MCP",
-        "Sonuca göre hareket et",
-        "İlk çağrının çıktısı ikinci çağrının girdisini belirleyebilir. Önce compare_models ile hataları al. En düşük hataya ait model kimliğini predict çağrısına ekle.",
-        "Sabit model 5, doğrusal 2, ikinci derece 3 birim hata yaptı. Hangi model kimliğini gönderirsin?",
-        "Doğrusal modelin hatası en düşük. Bu örnekte kimliği 1 olduğu için model alanına 1 gönderirim.",
-      ],
-    );
-    examples.push(
-      [
-        "Bir takvim ajanı uygun saati seçer, istemci boş saatleri sorar, sunucu takvimden okur.",
-        "Bir kütüphane ajanı kitap adına göre arama yapar, sonra bulduğu kayıt numarasıyla stok sorar.",
-      ],
-      [
-        "Kitap arama aracında başlık bir metin, sonuç sayısı pozitif bir tam sayı olabilir.",
-        "Birim çevirme aracında kaynak birim yalnızca metre veya kilometre olabilir.",
-      ],
-      [
-        "Arama sonucu boşsa ayrıntı çağrısını atla ve kullanıcıdan başka bir başlık iste.",
-        "İki model eşit hata verirse listedeki ilk modeli seçerek aynı deneyin tekrarlanmasını sağla.",
-      ],
-    );
-    const pathOrder = [6, 0, 7, 8, 1, 2, 3, 4, 5, 9, 10, 11];
-    const el = (id) => document.getElementById(id);
-    let state = {};
-    try {
-      state = JSON.parse(localStorage.getItem("learning-ai-v1")) || {};
-    } catch {}
-    let active = 0;
-    function save() {
-      try {
-        localStorage.setItem("learning-ai-v1", JSON.stringify(state));
-      } catch {
-        document.querySelector("footer").textContent =
-          "Tarayıcı kayda izin vermiyor. İlerlemen bu oturum boyunca görünür.";
-      }
-    }
-    function nextLesson() {
-      if (state[state.last] === 1) return state.last;
-      const ongoing = lessons.findIndex((_, i) => state[i] === 1);
-      return ongoing >= 0 ? ongoing : (pathOrder.find((i) => !state[i]) ?? -1);
-    }
-    el("resume").onclick = () => openLesson(nextLesson());
-    el("notes").oninput = () => {
-      state.notes ??= {};
-      state.notes[active] = el("notes").value;
-      save();
-    };
-    function render() {
-      const next = nextLesson();
-      el("resume").hidden = next < 0;
-      if (next >= 0)
-        el("resume").textContent =
-          (state[next] === 1 ? "Devam et · " : "Başla · ") + lessons[next][1];
-      const done = lessons.filter((_, i) => state[i] === 2).length;
-      el("count").textContent =
-        done + " / " + lessons.length + " ders tamamlandı";
-      el("meter").max = lessons.length;
-      el("meter").value = done;
-      el("cards").replaceChildren();
-      pathOrder.forEach((i) => {
-        const [topic, title, body] = lessons[i];
-        const status = ["Başlanmadı", "Çalışıyorum", "Tamamlandı"][
-          state[i] || 0
-        ];
-        if (el("filter").selectedIndex && el("filter").value !== status) return;
-        const card = document.createElement("article");
-        card.innerHTML =
-          "<small>" +
-          topic +
-          " · " +
-          status +
-          "</small><h3>" +
-          title +
-          "</h3><p>" +
-          body.split(". ")[0].replace(/\.$/, "") +
-          ".</p><button>Dersi aç</button>";
-        card.querySelector("button").onclick = () => openLesson(i);
-        el("cards").append(card);
-      });
-      if (!el("cards").children.length)
-        el("cards").textContent = "Bu durumda henüz ders yok.";
-    }
-    function openLesson(i) {
-      active = i;
-      state.last = i;
-      el("notes").value = state.notes?.[i] || "";
-      save();
-      if (!state[i]) {
-        state[i] = 1;
-        save();
-      }
-      ["topic", "title", "body", "exercise", "answer"].forEach(
-        (key, j) => (el(key).textContent = lessons[i][j]),
-      );
-      el("examples").replaceChildren();
-      for (const example of examples[i]) {
-        const item = document.createElement("li");
-        item.textContent = example;
-        el("examples").append(item);
-      }
-      el("lesson").querySelector("details").open = false;
-      el("toggle").textContent =
-        state[i] === 2 ? "Çalışıyorum olarak işaretle" : "Dersi tamamla";
-      el("lesson").showModal();
-      render();
-    }
-    el("toggle").onclick = () => {
-      state[active] = state[active] === 2 ? 1 : 2;
-      save();
-      el("lesson").close();
-      render();
-    };
-    el("closeLesson").onclick = () => el("lesson").close();
-    el("filter").onchange = render;
-    render();
-  </script>
-  <script src="engine.js"></script>
-  <script src="studio.js"></script>
-  <script src="demo.js"></script>
-  <script src="challenge.js"></script>
+      <div id="extra"></div>
+      <button id="toggle"></button><button id="closeLesson">Kapat</button>
+    </dialog>
+    <dialog id="searchBox">
+      <form method="dialog"><button>Kapat</button></form>
+      <label>Platformda ara<input type="search" id="query" autofocus /></label>
+      <div id="hits"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script src="assets/icons.js"></script>
+    <script src="content.js"></script>
+    <script src="curriculum.js"></script>
+    <script src="catalog.js"></script>
+    <script src="academy.js"></script>
+    <script src="engine.js"></script>
+    <script src="studio.js"></script>
+    <script src="demo.js"></script>
+    <script src="challenge.js"></script>
+    <script src="app.js"></script>
+    <script src="learn.js"></script>
+    <script src="labs.js"></script>
+    <script src="prompts.js"></script>
+    <script src="python.js"></script>
+    <script src="projects.js"></script>
+    <script src="progress.js"></script>
+    <script src="extras.js"></script>
+  </body>
 </html>
