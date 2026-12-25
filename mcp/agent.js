@@ -3,8 +3,12 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 import { fileURLToPath } from "node:url";
 import engine from "../engine.js";
 
-const dataset = Number(process.argv[2] ?? 2);
-const x = Number(process.argv[3] ?? 10);
+import { askModel } from "./ollama.js";
+const args = process.argv.slice(2);
+const useModel = args[0] === "--llm";
+const model = useModel ? (args.splice(0, 2)[1] ?? "qwen3") : null;
+const dataset = Number(args[0] ?? 2);
+const x = Number(args[1] ?? 10);
 if (
   !Number.isInteger(dataset) ||
   !engine.scenarios[dataset] ||
@@ -30,17 +34,25 @@ try {
     "tools/list",
     tools.map((t) => t.name),
   );
-  const task = engine.plan(dataset, x);
-  let step = task.next();
-  while (!step.done) {
-    if (!tools.some((t) => t.name === step.value.name))
+  async function call(request) {
+    if (!tools.some((t) => t.name === request.name))
       throw new Error("Araç bulunamadı");
-    console.log("tools/call", step.value);
-    const response = await client.callTool(step.value);
+    console.log("tools/call", request);
+    const response = await client.callTool(request);
     if (response.isError) throw new Error(response.content[0].text);
-    step = task.next(JSON.parse(response.content[0].text));
+    return JSON.parse(response.content[0].text);
   }
-  console.log(step.value);
+  if (useModel) {
+    console.log(await askModel(model, dataset, x, tools, call));
+  } else {
+    const task = engine.plan(dataset, x);
+    let step = task.next();
+    while (!step.done) step = task.next(await call(step.value));
+    console.log(step.value);
+  }
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
 } finally {
   await client.close();
 }

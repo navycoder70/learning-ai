@@ -11,6 +11,12 @@ Learning AI, yapay zekânın nasıl ortaya çıktığını anlamak, onu günlük
 - **İlk modelini eğit.** Kurye yolculuklarının sürelerini değiştirerek tarayıcıda doğrusal regresyon uygula. Yeni bir mesafe için tahmin üret ve eğitim hatasını incele.
 - **Çalışmanı takip et.** On iki derste kendi çözümünü yaz, örnek yanıtı aç ve tamamladığın dersleri işaretle. İlerleme ve defter aynı tarayıcıda, cihazında saklanır. Tarayıcı verilerini silersen bu kayıtlar da silinir.
 
+## Model seçme görevleri
+
+[Sekiz görevden ilkini aç](https://navycoder70.github.io/learning-ai/#gorev)
+
+Her görevde sekiz eğitim noktası üzerinde üç eğriyi dene. Kararını verdiğinde dört gizli test noktası açılır. Ajan, bu noktaların gerçek sonuçlarını kullanarak ortalama mutlak hataya göre modelleri sıralar. Seçimlerin bu tarayıcıda saklanır. Sekiz görevi bitirdikten sonra yeni bir tur başlatabilirsin.
+
 ## MCP ile model seçen ajan
 
 [Adımları tarayıcıda izle](https://navycoder70.github.io/learning-ai/#mcp)
@@ -31,6 +37,17 @@ npm start -- 0 4
 Veri seti numaraları 0’dan 7’ye kadar sırasıyla kurye, kahve, bulut sunucusu, bisiklet, video, kargo, sensör ve bilet satışıdır. İkinci parametre 1 ile 12 arasındaki giriş değeridir.
 
 Kendi MCP istemcine bağlamak için komut olarak `node`, tek argüman olarak `mcp/server.js` dosyasının mutlak yolunu kullan. [Resmî sunucu kılavuzu](https://modelcontextprotocol.io/docs/develop/build-server) · [İstemci kılavuzu](https://modelcontextprotocol.io/docs/develop/build-client)
+
+### İsteğe bağlı yerel dil modeli
+
+Araç çağırmayı destekleyen bir modelin ve çalışan bir Ollama sunucun varsa aynı deneyi doğal dilde açıklama üreten ajanla çalıştırabilirsin. Aşağıdaki örnekte mcp klasöründeyken qwen3 yerine kendi kurulu modelinin adını kullan.
+
+~~~sh
+ollama list
+npm run llm -- qwen3 2 10
+~~~
+
+[Ollama bağlantısı](mcp/ollama.js) yerel 11434 portuna MCP araç şemalarını gönderir. Ajan her adımda tek çağrı kabul eder. Veri seti, giriş değeri, araç sırası ve seçilen model doğrulanır. Görev en fazla beş model yanıtı sürer. Sayısal değerleri terminaldeki araç sonuçlarından kontrol edebilirsin. [Ollama araç çağırma kılavuzu](https://docs.ollama.com/capabilities/tool-calling)
 
 ## Model atölyesi
 
@@ -58,5 +75,6 @@ Depoyu indir ve `index.html` dosyasını güncel bir tarayıcıda aç. Dersler v
 - [TÜBİTAK Bilim Genç — Turing’den Bugüne Yapay Zekâ Testleri](https://bilimgenc.tubitak.gov.tr/makale/turingden-bugune-yapay-zeka-testleri)
 - [Microsoft Learn — İstem oluşturma](https://learn.microsoft.com/tr-tr/microsoft-copilot-studio/create-custom-prompt)
 - [Google for Developers — Doğrusal regresyon](https://developers.google.com/machine-learning/crash-course/linear-regression?hl=tr)
+
 
 

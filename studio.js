@@ -1,5 +1,4 @@
-﻿function plot(points, predict, target) {
-  const canvas = el("plot");
+﻿function plot(points, predict, target, canvas = el("plot")) {
   const width = canvas.clientWidth;
   const height = 280;
   const scale = window.devicePixelRatio || 1;
@@ -48,6 +47,7 @@
     ctx.fill();
   }
   ctx.beginPath();
+  if (target == null) return;
   ctx.arc(x(target), y(predict(target)), 10, 0, 2 * Math.PI);
   ctx.strokeStyle = "#7354ce";
   ctx.stroke();

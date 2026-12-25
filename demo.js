@@ -47,6 +47,7 @@ function resetDemo() {
   const x = el("agentX").valueAsNumber;
   el("agentInput").textContent = input;
   el("agentValue").textContent = x;
+  el("localCommand").textContent = "npm run llm -- qwen3 " + dataset + " " + x;
   walkthrough = demoSteps(dataset, x);
   showStep(
     name,

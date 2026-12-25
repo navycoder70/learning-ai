@@ -195,7 +195,8 @@
     <span>AI</span> Learning AI
     <nav>
       <a href="#dersler">Dersler</a><a href="#atolye">Atölye</a
-      ><a href="#mcp">MCP ajanı</a><a href="#kaynaklar">Kaynaklar</a>
+      ><a href="#gorev">Görevler</a><a href="#mcp">MCP ajanı</a
+      ><a href="#kaynaklar">Kaynaklar</a>
     </nav>
   </header>
   <main>
@@ -303,6 +304,47 @@
       </details>
     </section>
 
+    <section id="gorev">
+      <div class="bar">
+        <h2>Sen hangi modeli seçerdin?</h2>
+        <strong id="record"></strong>
+      </div>
+      <p>
+        Sekiz eğitim noktasına bak. Dört gizli gözlemde en az hata yapacağını
+        düşündüğün modeli seç. Ajanın kararıyla karşılaştır.
+      </p>
+      <div id="rounds" role="group" aria-label="Görevler"></div>
+      <div class="match">
+        <div>
+          <h3 id="caseName"></h3>
+          <small id="axes"></small>
+          <canvas id="casePlot" role="img"></canvas>
+          <div class="key">
+            ● Eğitim <span id="testLegend" hidden>　■ Test　</span
+            ><b>━ Seçtiğin model</b>
+          </div>
+        </div>
+        <div class="choices">
+          <fieldset>
+            <legend>Eğriyi dene</legend>
+            <label
+              ><input type="radio" name="guess" value="0" /> Sabit
+              ortalama</label
+            >
+            <label
+              ><input type="radio" name="guess" value="1" /> Doğrusal</label
+            >
+            <label
+              ><input type="radio" name="guess" value="2" /> İkinci
+              derece</label
+            >
+          </fieldset>
+          <button id="judge">Karşılaştır</button>
+          <div role="status" id="verdict"></div>
+          <button id="nextCase" hidden>Sonraki görev →</button>
+        </div>
+      </div>
+    </section>
     <section id="mcp">
       <h2>MCP ajanı nasıl çalışır?</h2>
       <p>
@@ -345,6 +387,21 @@ git clone https://github.com/navycoder70/learning-ai.git
 cd learning-ai/mcp
 npm ci
 npm start</pre>
+        <h3>Kararı yerel dil modeline bırak</h3>
+        <p>
+          Ollama çalışıyorsa araç çağrısını destekleyen kurulu bir model seç.
+          <code>ollama list</code> çıktısındaki model adını aşağıdaki komutta
+          kullan. Komut, seçtiğin veri seti ve girişe göre güncellenir.
+        </p>
+        <pre id="localCommand"></pre>
+        <p>
+          Modelin hangi aracı çağırdığını terminalde izle. Önce hata tablosunu,
+          sonra model kimliğini kontrol et. Sayısal sonucu yukarıdaki adımlarla
+          karşılaştır.
+          <a href="https://docs.ollama.com/capabilities/tool-calling"
+            >Ollama araç çağrıları</a
+          >
+        </p>
         <p>
           Başka bir deney için <code>npm start -- 0 4</code> yaz. İlk sayı kurye
           veri setini, ikinci sayı 4 km mesafeyi seçer.
@@ -704,4 +761,5 @@ npm start</pre>
   <script src="engine.js"></script>
   <script src="studio.js"></script>
   <script src="demo.js"></script>
+  <script src="challenge.js"></script>
 </html>

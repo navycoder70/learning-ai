@@ -341,3 +341,78 @@ button:disabled {
     padding: 14px;
   }
 }
+#gorev {
+  padding: clamp(18px, 3vw, 36px);
+  background: #fff;
+  border: 1px solid #d3dfd9;
+  border-radius: 24px;
+}
+.match {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+#rounds {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+#rounds button {
+  background: #eff4ee;
+  color: #174e40;
+  min-width: 42px;
+  padding: 8px;
+}
+#rounds [aria-pressed="true"] {
+  background: #174e40;
+  color: white;
+}
+#record {
+  color: #6946b8;
+}
+.choices {
+  background: #f3f5ef;
+  border-radius: 16px;
+  padding: 20px;
+}
+.choices fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 12px;
+}
+.choices legend {
+  font-weight: 700;
+}
+.choices label {
+  display: block;
+  background: white;
+  border: 1px solid #dae3d8;
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+.choices input {
+  accent-color: #6848b7;
+}
+.choices label:has(:checked) {
+  border-color: #6946b8;
+  color: #573ba2;
+}
+#verdict p {
+  white-space: pre-line;
+  font-variant-numeric: tabular-nums;
+}
+#nextCase {
+  margin-top: 14px;
+}
+@media (max-width: 760px) {
+  .match {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  nav {
+    flex-wrap: wrap;
+  }
+}
