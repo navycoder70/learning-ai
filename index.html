@@ -1,12 +1,13 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Learning AI · Derslerim</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#173e35;font:17px/1.6 system-ui,sans-serif}header,main{max-width:1080px;margin:auto;padding:22px 5%}header{border-bottom:1px solid #c6cec4;display:flex;align-items:center;gap:12px;font-weight:750}header span{background:#184f40;color:white;padding:4px 10px;border-radius:8px}h1{font:clamp(42px,7vw,76px)/1.03 Georgia,serif;letter-spacing:-.05em;margin:35px 0 12px}h2{font:32px Georgia,serif}progress{accent-color:#197757;width:min(360px,100%);display:block}section{margin:24px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:15px}article,dialog{background:#fffef8;border:1px solid #c7cec1;border-radius:16px;padding:23px}article{display:flex;flex-direction:column;align-items:flex-start}article p{flex:1}small{color:#456454}h3{margin:10px 0 0;font-size:22px}button,select{font:inherit;border-radius:8px;padding:8px 14px;cursor:pointer}button{background:#174e40;color:white;border:0}select{background:white;color:inherit;border:1px solid #acb9af}.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}dialog{width:min(560px,94vw);color:inherit}dialog::backdrop{background:#102d25aa}dialog button{margin:8px 8px 0 0}footer{margin:32px 0;color:#506459}
+.study-panel{background:#173e35;color:#fffef8;border-radius:20px;padding:22px 26px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}.study-panel button{background:#ddf391;color:#16382e}.study-panel progress{width:210px;margin-top:8px}.workbook{display:grid;gap:6px;margin:18px 0}.workbook textarea{font:inherit;resize:vertical;min-height:100px;padding:12px;border:1px solid #829b90;border-radius:8px}button:hover{filter:brightness(1.12)}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ab6514;outline-offset:3px}article{border-top:4px solid #87a79a}summary{cursor:pointer}
 </style>
 <header><span>AI</span> Learning AI</header><main><h1>Yapay zekâya<br>ilk adım.</h1><p>Bir ders seç, örneği incele ve alıştırmayı kendi cümlelerinle çöz.</p>
-<section aria-label="Çalışma ilerlemem"><strong id="count"></strong><progress id="meter" value="0" max="6" aria-label="Tamamlanan dersler"></progress></section>
+<section class="study-panel" aria-label="Çalışma ilerlemem"><div><strong id="count"></strong><progress id="meter" value="0" max="6" aria-label="Tamamlanan dersler"></progress></div><button id="resume"></button></section>
 <div class="bar"><h2>Derslerim</h2><select id="filter" aria-label="Ders durumuna göre filtrele"><option>Tüm dersler</option><option>Başlanmadı</option><option>Çalışıyorum</option><option>Tamamlandı</option></select></div><div class="grid" id="cards"></div><footer>İlerlemen bu tarayıcıda saklanır. Dersler herkese ücretsizdir.</footer></main>
-<dialog id="lesson"><small id="topic"></small><h2 id="title"></h2><p id="body"></p><h3>Alıştırma</h3><p id="exercise"></p><details><summary>Örnek yanıtı gör</summary><p id="answer"></p></details><button id="toggle"></button><button id="closeLesson">Kapat</button></dialog>
+<dialog id="lesson" aria-labelledby="title"><small id="topic"></small><h2 id="title"></h2><p id="body"></p><h3>Alıştırma</h3><p id="exercise"></p><label class="workbook">Çözüm defterim<textarea id="notes" placeholder="Yanıtını veya yeniden bakmak istediğin noktayı yaz…"></textarea></label><details><summary>Örnek yanıtı gör</summary><p id="answer"></p></details><button id="toggle"></button><button id="closeLesson">Kapat</button></dialog>
 <script>
 const lessons=[
 ['Temeller','Örneklerden öğrenmek','Bir model geçmiş örneklerdeki düzenleri kullanarak yeni girdiler için tahmin üretir. Bir spam filtresi, daha önce etiketlenmiş iletilerdeki sözcüklerden yararlanabilir.','Bir spam filtresinin girdisi ve tahmin ettiği çıktı nedir?','Girdi e-postanın metni, çıktı ise iletinin spam olma tahminidir.'],
@@ -20,9 +21,24 @@ const el=id=>document.getElementById(id);
 let state={};try{state=JSON.parse(localStorage.getItem('learning-ai-v1'))||{}}catch{}
 let active=0;
 function save(){try{localStorage.setItem('learning-ai-v1',JSON.stringify(state))}catch{document.querySelector('footer').textContent='Tarayıcı kayda izin vermiyor. İlerlemen bu oturum boyunca görünür.'}}
-function render(){const done=lessons.filter((_,i)=>state[i]===2).length;el('count').textContent=done+' / 6 ders tamamlandı';el('meter').value=done;el('cards').replaceChildren();
+function nextLesson(){
+  if(state[state.last]===1) return state.last;
+  const ongoing=lessons.findIndex((_,i)=>state[i]===1);
+  return ongoing>=0 ? ongoing : lessons.findIndex((_,i)=>!state[i]);
+}
+el('resume').onclick=()=>openLesson(nextLesson());
+el('notes').oninput=()=>{
+  state.notes ??= {};
+  state.notes[active]=el('notes').value;
+  save();
+};
+function render(){
+  const next=nextLesson();
+  el('resume').hidden=next<0;
+  if(next>=0) el('resume').textContent=(state[next]===1?'Devam et · ':'Başla · ')+lessons[next][1];const done=lessons.filter((_,i)=>state[i]===2).length;el('count').textContent=done+' / 6 ders tamamlandı';el('meter').value=done;el('cards').replaceChildren();
 lessons.forEach(([topic,title,body],i)=>{const status=['Başlanmadı','Çalışıyorum','Tamamlandı'][state[i]||0];if(el('filter').selectedIndex&&el('filter').value!==status)return;
 const card=document.createElement('article');card.innerHTML='<small>'+topic+' · '+status+'</small><h3>'+title+'</h3><p>'+body.split('. ')[0]+'.</p><button>Dersi aç</button>';card.querySelector('button').onclick=()=>openLesson(i);el('cards').append(card)});if(!el('cards').children.length)el('cards').textContent='Bu durumda henüz ders yok.'}
-function openLesson(i){active=i;if(!state[i]){state[i]=1;save()}['topic','title','body','exercise','answer'].forEach((key,j)=>el(key).textContent=lessons[i][j]);document.querySelector('details').open=false;el('toggle').textContent=state[i]===2?'Çalışıyorum olarak işaretle':'Dersi tamamla';el('lesson').showModal();render()}
+function openLesson(i){active=i;state.last=i;el('notes').value=state.notes?.[i] || '';save();if(!state[i]){state[i]=1;save()}['topic','title','body','exercise','answer'].forEach((key,j)=>el(key).textContent=lessons[i][j]);document.querySelector('details').open=false;el('toggle').textContent=state[i]===2?'Çalışıyorum olarak işaretle':'Dersi tamamla';el('lesson').showModal();render()}
 el('toggle').onclick=()=>{state[active]=state[active]===2?1:2;save();el('lesson').close();render()};el('closeLesson').onclick=()=>el('lesson').close();el('filter').onchange=render;render();
 </script></html>
+
