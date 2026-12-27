@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+  <meta charset="utf-8" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; connect-src 'none'; child-src blob:"
+  />
+  <title>Alıştırma çalıştırıcısı</title>
+  <script>
+    "use strict";
+    window.onmessage = (event) => {
+      if (event.source !== parent || !event.ports[0]) return;
+      const channel = event.ports[0],
+        { code, cases } = event.data;
+      if (
+        typeof code !== "string" ||
+        code.length > 12000 ||
+        !Array.isArray(cases)
+      )
+        return;
+      const source = `
+ const solve=function(veri,izle){"use strict";
+ ${code}
+ };
+ self.onmessage=({data})=>{
+ const outputs=[],trace=[]
+ for(const [i,input] of data.entries()){
+ try{
+ const result=solve(input,step=>{if(!i&&trace.length<25)trace.push((JSON.stringify(step)??"undefined").slice(0,200))})
+ const value=JSON.stringify(result)??"undefined"
+ outputs.push({value:value.slice(0,300)})
+ }catch(e){outputs.push({error:String(e).slice(0,200)})}
+ }
+ postMessage({outputs,trace})
+ }`;
+      const url = URL.createObjectURL(
+        new Blob([source], { type: "text/javascript" }),
+      );
+      const worker = new Worker(url);
+      const timeout = setTimeout(
+        () =>
+          finish({ error: "Süre doldu. Döngünün durma koşulunu kontrol et." }),
+        1500,
+      );
+      function finish(result) {
+        clearTimeout(timeout);
+        worker.terminate();
+        URL.revokeObjectURL(url);
+        channel.postMessage(result);
+        channel.close();
+      }
+      worker.onmessage = (e) => finish(e.data);
+      worker.onerror = (e) => {
+        e.preventDefault();
+        finish({
+          error: e.message || "Kod okunamadı. Parantezleri kontrol et.",
+        });
+      };
+      worker.postMessage(cases);
+    };
+  </script>
+</html>

@@ -692,3 +692,23 @@ body .study-panel {
   background: #5146cd;
   color: #fff;
 }
+
+[data-practice-links] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 14px;
+  margin: 16px 0 28px;
+}
+[data-practice-links] a {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  text-decoration: none;
+}
+[data-practice-links] a:hover { border-color: var(--brand); }
+[data-practice-links] small { color: var(--cyan); }
+[data-practice-links] progress { width: 100%; height: 7px; accent-color: var(--brand); }

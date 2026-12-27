@@ -4,6 +4,16 @@ Learning AI, yapay zekânın nasıl ortaya çıktığını anlamak, onu günlük
 
 [Öğrenmeye başla](https://navycoder70.github.io/learning-ai/)
 
+## Uygulayarak öğren
+
+- [Algoritma çöz](https://navycoder70.github.io/learning-ai/#algoritma) · 12 soruda çıktıyı tahmin et, JavaScript fonksiyonunun gövdesini yaz ve 61 örnekte kontrol et. İlk girdide ara değerleri görmek için `izle(deger)` çağır. Kod, çalıştır düğmesine bastığında izole bir iframe içindeki süre sınırlı Worker'da çalışır.
+- [Dil modeli eğit](https://navycoder70.github.io/learning-ai/#dil-modeli) · Kendi cümlelerinle küçük bir Transformer eğit. Eğitim ve doğrulama kaybını karşılaştır, sıcaklığı değiştir ve modeli JSON olarak indir. Eğitim motoru [Minik Transformer](https://github.com/navycoder70/minik-transformer) projesinden gelir. Bu küçük model, sonraki sözcüğü tahmin etmeyi öğretir.
+- [Ajan oluştur](https://navycoder70.github.io/learning-ai/#ajan-kur) · Kural tabanlı bir stok ajanını üç durumda dene. Okuma, sevkiyat ve bildirim izinlerini seç. Onay ve ret kararlarının etkisini incele.
+
+İlerleme ve kod taslakları bu tarayıcıda kalır. Eğitim için API anahtarı gerekmez. Modeli saklamak için sayfadan ayrılmadan önce indir.
+
+Yerel tarayıcı testi için Node.js, Playwright Core ve Edge gerekir. `npm install --no-save playwright-core` ardından `node verify-practice.cjs` çalıştır. Test kendi geçici HTTP sunucusunu açar. Başka bir Chromium kanalı için BROWSER ortam değişkenini ayarla.
+
 ## Platformu dene
 
 - [Öğrenme panelinde](https://navycoder70.github.io/learning-ai/#panel) hedefini seç, on rotadan birine başla. [30 günlük program](https://navycoder70.github.io/learning-ai/#gunluk) her gün ders, uygulama ve kısa test sunar.

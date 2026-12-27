@@ -34,6 +34,9 @@
       ></a>
     </header>
     <main>
+      <section hidden id="algoritma"></section>
+      <section hidden id="dil-modeli"></section>
+      <section hidden id="ajan-kur"></section>
       <section hidden id="rota">
         <h2>Yol haritaları</h2>
         <p><a href="#panel">Beş soruyla rotanı bul →</a></p>
@@ -59,6 +62,7 @@
         <div id="termList"></div>
       </section>
       <section hidden id="lab">
+        <div data-practice-links></div>
         <h2>Algoritma deneyleri</h2>
         <details open>
           <summary>Mini oyunlar · 9 seviye</summary>
@@ -300,6 +304,8 @@ Bir kütüphane örneğini düzenleyebilir veya kendi istemini yazabilirsin.</pr
             <button id="edge">Bağlantı değiştir</button>
           </div>
         </div>
+        <h2>Uygulayarak öğren</h2>
+        <div data-practice-links></div>
         <div class="bar">
           <h2>Nereden başlamalıyım?</h2>
           <a href="#panel">Öğrenme panelim →</a>
@@ -310,6 +316,7 @@ Bir kütüphane örneğini düzenleyebilir veya kendi istemini yazabilirsin.</pr
       <section hidden id="panel">
         <h2>Öğrenme panelim</h2>
         <div id="stats"></div>
+        <div data-practice-links></div>
         <div id="profile"></div>
         <h3>İlerleme yedeği</h3>
         <p>
@@ -736,5 +743,6 @@ npm start</pre>
     <script src="projects.js"></script>
     <script src="progress.js"></script>
     <script src="extras.js"></script>
+    <script type="module" src="practice/main.js"></script>
   </body>
 </html>
